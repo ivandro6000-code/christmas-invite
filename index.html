@@ -218,6 +218,7 @@
       padding: 0;
     }
     .emoji-grid.three { grid-template-columns: repeat(3, 1fr); }
+    .emoji-grid.two { grid-template-columns: 1fr 1fr; }
     .emoji-btn {
       min-height: 4.75rem;
       width: 100%;
@@ -336,9 +337,23 @@
     .info-panel p { margin: 0 0 0.65rem; }
     .info-panel p:last-child { margin-bottom: 0; }
     .info-panel strong { font-family: Georgia, serif; }
+    .subfield {
+      margin-top: 1rem;
+      padding: 1rem;
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      background: var(--paper);
+    }
+    .subfield h3 {
+      font-family: Georgia, serif;
+      font-size: 1rem;
+      font-weight: 500;
+      margin: 0 0 0.25rem;
+    }
     @media (max-width: 420px) {
       .dish-grid { grid-template-columns: 1fr; }
       .emoji-grid, .emoji-grid.three { grid-template-columns: repeat(2, 1fr); }
+      .emoji-grid.two { grid-template-columns: 1fr 1fr; }
     }
     @media (prefers-reduced-motion: reduce) {
       .bulb, .seal { animation: none; }
@@ -428,6 +443,11 @@
         <p class="muted" style="margin:0.25rem 0 0;font-size:0.9rem">Choose 2.</p>
         <p class="count" id="chip-count">0 of 2</p>
         <ul class="emoji-grid three" id="chips"></ul>
+        <div id="chip-custom-wrap" class="subfield hidden">
+          <h3>Your custom flavour</h3>
+          <p class="muted" style="margin:0;font-size:0.85rem">Tell Nathalie which flavour you'd like.</p>
+          <input type="text" id="chip-custom" maxlength="120" placeholder="e.g. paprika, cheese & onion…" />
+        </div>
         <p class="warn" id="chip-warn"></p>
       </section>
 
@@ -436,6 +456,11 @@
         <p class="muted" style="margin:0.25rem 0 0;font-size:0.9rem">Choose 2.</p>
         <p class="count" id="drink-count">0 of 2</p>
         <ul class="emoji-grid three" id="drinks"></ul>
+        <div id="tea-wrap" class="subfield hidden">
+          <h3>Ice tea — which one?</h3>
+          <p class="muted" style="margin:0;font-size:0.85rem">Pick mango or lemon.</p>
+          <ul class="emoji-grid two" id="tea-kinds" style="margin-top:0.75rem"></ul>
+        </div>
         <p class="warn" id="drink-warn"></p>
       </section>
 
@@ -450,7 +475,11 @@
 
       <section class="block">
         <h2>Any short board games?</h2>
-        <p class="muted" style="margin:0.25rem 0 0;font-size:0.9rem">Mastermind, Connect 4, Jenga… (if we do games)</p>
+        <p class="muted" style="margin:0.25rem 0 0;font-size:0.9rem">
+          Do you have any board games such as Mastermind, Connect4, Jenga, Who's Who, UNO, etc.?
+          The game should not take too long to play. Tell us what you have, if we need it we will let you know.
+          (No need to bring UNO.)
+        </p>
         <textarea id="games" maxlength="500" placeholder="What you can bring"></textarea>
       </section>
 
@@ -517,18 +546,29 @@
       { id: "plain", label: "Plain", note: "Salt", emoji: "🥔" },
       { id: "camponesas", label: "Camponesas", note: "Rustic", emoji: "🌾" },
       { id: "ketchup", label: "Ketchup", note: "Sweet", emoji: "🍅" },
+      { id: "custom", label: "Custom", note: "Your choice", emoji: "✍️" },
     ];
     const DRINKS = [
       { id: "lemonade", label: "Lemonade", emoji: "🍋" },
       { id: "fanta", label: "Fanta", emoji: "🍊" },
       { id: "fake", label: "Fake Fanta", emoji: "🫧" },
+      { id: "sevenup", label: "7up", emoji: "🟢" },
       { id: "lipton", label: "Ice tea", emoji: "🍵" },
+    ];
+    const TEA_KINDS = [
+      { id: "tea-mango", label: "Mango", emoji: "🥭" },
+      { id: "tea-lemon", label: "Lemon", emoji: "🍋" },
+    ];
+    const SPICE_LEVELS = [
+      { id: "spice-none", label: "None", emoji: "🚫" },
+      { id: "spice-1", label: "1 · mild", emoji: "🌶️" },
+      { id: "spice-2", label: "2 · medium", emoji: "🌶️🌶️" },
+      { id: "spice-3", label: "3 · hot", emoji: "🌶️🌶️🌶️" },
     ];
     const KEY = "nathalie-xmas-page-v2";
 
     // --- SET THIS to the email where answers should arrive ---
-    //const SUBMIT_EMAIL = "nathalie.brisson.tdsb@gmail.com";
-    const SUBMIT_EMAIL = "ivan07202013@gmail.com"
+    const SUBMIT_EMAIL = "nathalie.brisson.tdsb@gmail.com";
     // Free backend: https://formsubmit.co  (first submit sends a confirm link to that inbox)
 
 
@@ -553,7 +593,10 @@
       dishes: [],
       food: [],
       chips: [],
+      chipCustom: "",
       drinks: [],
+      teaKind: "",
+      spice: "",
       activity: "",
       games: "",
       allergies: "",
@@ -586,10 +629,25 @@
       return state.food.map(id => FOOD.find(f => f.id === id)?.label).filter(Boolean);
     }
     function chipLabels() {
-      return state.chips.map(id => CHIPS.find(c => c.id === id)?.label).filter(Boolean);
+      return state.chips.map(id => {
+        if (id === "custom") {
+          const txt = state.chipCustom.trim();
+          return txt ? "Custom · " + txt : "Custom";
+        }
+        return CHIPS.find(c => c.id === id)?.label;
+      }).filter(Boolean);
     }
     function drinkLabels() {
-      return state.drinks.map(id => DRINKS.find(d => d.id === id)?.label).filter(Boolean);
+      return state.drinks.map(id => {
+        if (id === "lipton" && state.teaKind) {
+          const t = TEA_KINDS.find(k => k.id === state.teaKind);
+          return "Ice tea · " + (t ? t.label : "");
+        }
+        return DRINKS.find(d => d.id === id)?.label;
+      }).filter(Boolean);
+    }
+    function spiceLabel() {
+      return SPICE_LEVELS.find(s => s.id === state.spice)?.label || "";
     }
     function join(items) {
       if (!items.length) return "";
@@ -606,6 +664,7 @@
         "Coming: " + (state.attending === "yes" ? "Yes" : state.attending === "no" ? "No" : "—"),
         "Holidays: " + (state.holidays.trim() || "—"),
         "Food: " + (join(foodLabels()) || "—"),
+        "Lasagna spiciness: " + (spiceLabel() || "—"),
         "Chips: " + (join(chipLabels()) || "—"),
         "Drinks: " + (join(drinkLabels()) || "—"),
         "Activity: " + (state.activity === "games" ? "Game afternoon" : state.activity === "movie" ? "Movie afternoon" : "—"),
@@ -629,8 +688,10 @@
           if (state.dishes.includes(id)) {
             state.dishes = state.dishes.filter(x => x !== id);
             if (id === "sandwiches") state.food = state.food.filter(x => x !== "sandwiches");
-            else if (id === "lasagna") state.food = state.food.filter(x => x !== "lasagna-meat");
-            else state.food = state.food.filter(x => !String(x).startsWith(id + "-"));
+            else if (id === "lasagna") {
+              state.food = state.food.filter(x => x !== "lasagna-meat");
+              state.spice = "";
+            } else state.food = state.food.filter(x => !String(x).startsWith(id + "-"));
           } else {
             state.dishes = state.dishes.concat([id]);
             if (id === "sandwiches" && !state.food.includes("sandwiches")) {
@@ -662,8 +723,15 @@
           '<ul class="emoji-grid">' + cells + '</ul></div>';
       }
       if (state.dishes.includes("lasagna")) {
+        const spiceCells = SPICE_LEVELS.map(s => {
+          const on = state.spice === s.id;
+          return '<li><button type="button" class="emoji-btn ' + (on ? "on" : "") + '" data-spice="' + s.id + '" aria-pressed="' + on + '">' +
+            '<span class="e" aria-hidden="true">' + s.emoji + '</span>' +
+            '<span class="t">' + s.label + '</span></button></li>';
+        }).join("");
         html += '<div class="kind-block"><h3>Lasagna</h3>' +
-          '<p class="muted" style="margin:0;font-size:0.85rem">Meat lasagna — comes with garlic bread.</p></div>';
+          '<p class="muted" style="margin:0;font-size:0.85rem">Meat lasagna — comes with garlic bread. Pick your spiciness level.</p>' +
+          '<ul class="emoji-grid" style="grid-template-columns:repeat(4,1fr)">' + spiceCells + '</ul></div>';
       }
       if (state.dishes.includes("sandwiches")) {
         html += '<div class="kind-block"><h3>Sandwich buffet</h3>' +
@@ -680,9 +748,21 @@
           renderAll();
         });
       });
+      root.querySelectorAll("[data-spice]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-spice");
+          state.spice = state.spice === id ? "" : id;
+          state.saved = false;
+          save();
+          renderAll();
+        });
+      });
       const sum = document.getElementById("food-summary");
-      sum.textContent = foodLabels().length
-        ? join(foodLabels())
+      const parts = [];
+      if (foodLabels().length) parts.push(join(foodLabels()));
+      if (spiceLabel()) parts.push("spiciness " + spiceLabel());
+      sum.textContent = parts.length
+        ? parts.join(" · ")
         : state.dishes.length
           ? "Pick a kind for pizza if you want."
           : "";
@@ -698,6 +778,11 @@
       }).join("");
       document.getElementById("chip-count").textContent = state.chips.length + " of 2";
       document.getElementById("chip-warn").textContent = "";
+      const customWrap = document.getElementById("chip-custom-wrap");
+      const customInput = document.getElementById("chip-custom");
+      const showCustom = state.chips.includes("custom");
+      customWrap.classList.toggle("hidden", !showCustom);
+      if (customInput.value !== state.chipCustom) customInput.value = state.chipCustom;
       root.querySelectorAll("[data-chip]").forEach(btn => {
         btn.addEventListener("click", () => {
           const id = btn.getAttribute("data-chip");
@@ -707,6 +792,7 @@
             return;
           }
           state.chips = r.list;
+          if (!state.chips.includes("custom")) state.chipCustom = "";
           state.saved = false;
           save();
           renderAll();
@@ -724,6 +810,29 @@
       }).join("");
       document.getElementById("drink-count").textContent = state.drinks.length + " of 2";
       document.getElementById("drink-warn").textContent = "";
+      const teaWrap = document.getElementById("tea-wrap");
+      const showTea = state.drinks.includes("lipton");
+      teaWrap.classList.toggle("hidden", !showTea);
+      if (showTea) {
+        const kindsRoot = document.getElementById("tea-kinds");
+        kindsRoot.innerHTML = TEA_KINDS.map(k => {
+          const on = state.teaKind === k.id;
+          return '<li><button type="button" class="emoji-btn ' + (on ? "on" : "") + '" data-tea="' + k.id + '" aria-pressed="' + on + '">' +
+            '<span class="e" aria-hidden="true">' + k.emoji + '</span>' +
+            '<span class="t">' + k.label + '</span></button></li>';
+        }).join("");
+        kindsRoot.querySelectorAll("[data-tea]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-tea");
+            state.teaKind = state.teaKind === id ? "" : id;
+            state.saved = false;
+            save();
+            renderAll();
+          });
+        });
+      } else {
+        state.teaKind = "";
+      }
       root.querySelectorAll("[data-drink]").forEach(btn => {
         btn.addEventListener("click", () => {
           const id = btn.getAttribute("data-drink");
@@ -733,6 +842,7 @@
             return;
           }
           state.drinks = r.list;
+          if (!state.drinks.includes("lipton")) state.teaKind = "";
           state.saved = false;
           save();
           renderAll();
@@ -766,6 +876,7 @@
           ? "We'll miss you" + (state.name.trim() ? ", " + state.name.trim() : "")
           : "Saved";
       const tags = foodLabels().concat(chipLabels()).concat(drinkLabels());
+      if (spiceLabel()) tags.push("Spice " + spiceLabel());
       if (state.activity === "games") tags.push("Game afternoon");
       if (state.activity === "movie") tags.push("Movie afternoon");
       if (state.giftSwap) tags.push("Gift swap " + (state.giftSwap === "yes" ? "yes" : "no"));
@@ -858,6 +969,7 @@
       formData.append("attending", state.attending === "yes" ? "Yes" : state.attending === "no" ? "No" : "");
       formData.append("holidays", state.holidays.trim() || "—");
       formData.append("food", join(foodLabels()) || "—");
+      formData.append("lasagna_spiciness", spiceLabel() || "—");
       formData.append("chips", join(chipLabels()) || "—");
       formData.append("drinks", join(drinkLabels()) || "—");
       formData.append("activity", state.activity === "games" ? "Game afternoon" : state.activity === "movie" ? "Movie afternoon" : "—");
@@ -927,6 +1039,14 @@
         : "Click here to understand what it is";
     });
 
+    // chip custom text input
+    document.getElementById("chip-custom").addEventListener("input", (e) => {
+      state.chipCustom = e.target.value;
+      state.saved = false;
+      save();
+      renderDone();
+    });
+
     load();
     bindInput("name", "name");
     bindInput("holidays", "holidays");
@@ -935,4 +1055,5 @@
     renderAll();
   </script>
 </body>
+</html>
 </html>
