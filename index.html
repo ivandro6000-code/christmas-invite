@@ -424,6 +424,14 @@
         </div>
       </section>
 
+      <section class="block hidden" id="dates-block">
+        <h2>Which dates can you attend?</h2>
+        <p class="muted" style="margin:0.25rem 0 0;font-size:0.9rem">Pick at least 2 options.</p>
+        <p class="count" id="dates-count">0 selected</p>
+        <ul class="emoji-grid two" id="dates"></ul>
+        <p class="warn" id="dates-warn"></p>
+      </section>
+
       <section class="block">
         <h2>Going away for the holidays?</h2>
         <p class="muted" style="margin:0.25rem 0 0;font-size:0.9rem">If yes, tell Nathalie when.</p>
@@ -565,6 +573,13 @@
       { id: "spice-2", label: "2 · medium", emoji: "🌶️🌶️" },
       { id: "spice-3", label: "3 · hot", emoji: "🌶️🌶️🌶️" },
     ];
+    const DATES = [
+      { id: "dec-19", label: "19th Dec", emoji: "🎄" },
+      { id: "dec-20", label: "20th Dec", emoji: "🎄" },
+      { id: "dec-30", label: "30th Dec", emoji: "🎄" },
+      { id: "dec-31", label: "31st Dec", emoji: "🎉" },
+      { id: "jan-2", label: "2nd Jan", emoji: "🎆" },
+    ];
     const KEY = "nathalie-xmas-page-v2";
 
     // --- SET THIS to the email where answers should arrive ---
@@ -589,6 +604,7 @@
     const state = {
       name: "",
       attending: "",
+      dates: [],
       holidays: "",
       dishes: [],
       food: [],
@@ -625,6 +641,9 @@
       return { list: [...list, id], blocked: false };
     }
 
+    function dateLabels() {
+      return state.dates.map(id => DATES.find(d => d.id === id)?.label).filter(Boolean);
+    }
     function foodLabels() {
       return state.food.map(id => FOOD.find(f => f.id === id)?.label).filter(Boolean);
     }
@@ -662,6 +681,7 @@
         "",
         "Name: " + (state.name.trim() || "—"),
         "Coming: " + (state.attending === "yes" ? "Yes" : state.attending === "no" ? "No" : "—"),
+        "Dates: " + (state.attending === "yes" ? (join(dateLabels()) || "—") : "—"),
         "Holidays: " + (state.holidays.trim() || "—"),
         "Food: " + (join(foodLabels()) || "—"),
         "Lasagna spiciness: " + (spiceLabel() || "—"),
@@ -850,6 +870,34 @@
       });
     }
 
+    function renderDates() {
+      const block = document.getElementById("dates-block");
+      const show = state.attending === "yes";
+      block.classList.toggle("hidden", !show);
+      if (!show) return;
+      const root = document.getElementById("dates");
+      root.innerHTML = DATES.map(d => {
+        const on = state.dates.includes(d.id);
+        return '<li><button type="button" class="emoji-btn ' + (on ? "on" : "") + '" data-date="' + d.id + '" aria-pressed="' + on + '">' +
+          '<span class="e" aria-hidden="true">' + d.emoji + '</span>' +
+          '<span class="t">' + d.label + '</span></button></li>';
+      }).join("");
+      document.getElementById("dates-count").textContent =
+        state.dates.length + " selected" + (state.dates.length < 2 ? " — pick at least 2" : "");
+      document.getElementById("dates-warn").textContent =
+        state.dates.length && state.dates.length < 2 ? "Pick at least 2 dates." : "";
+      root.querySelectorAll("[data-date]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-date");
+          const r = toggleIn(state.dates, id);
+          state.dates = r.list;
+          state.saved = false;
+          save();
+          renderAll();
+        });
+      });
+    }
+
     function renderChoices() {
       document.querySelectorAll("[data-attend]").forEach(btn => {
         btn.classList.toggle("on", state.attending === btn.getAttribute("data-attend"));
@@ -875,7 +923,7 @@
         : state.attending === "no"
           ? "We'll miss you" + (state.name.trim() ? ", " + state.name.trim() : "")
           : "Saved";
-      const tags = foodLabels().concat(chipLabels()).concat(drinkLabels());
+      const tags = dateLabels().concat(foodLabels()).concat(chipLabels()).concat(drinkLabels());
       if (spiceLabel()) tags.push("Spice " + spiceLabel());
       if (state.activity === "games") tags.push("Game afternoon");
       if (state.activity === "movie") tags.push("Movie afternoon");
@@ -891,6 +939,7 @@
       renderKinds();
       renderChips();
       renderDrinks();
+      renderDates();
       renderChoices();
       renderDone();
     }
@@ -915,10 +964,10 @@
     document.querySelectorAll("[data-attend]").forEach(btn => {
       btn.addEventListener("click", () => {
         state.attending = btn.getAttribute("data-attend");
+        if (state.attending !== "yes") state.dates = [];
         state.saved = false;
         save();
-        renderChoices();
-        renderDone();
+        renderAll();
       });
     });
     document.querySelectorAll("[data-activity]").forEach(btn => {
@@ -952,6 +1001,11 @@
         warn.textContent = "Please say if you are coming.";
         return;
       }
+      if (state.attending === "yes" && state.dates.length < 2) {
+        warn.textContent = "Please pick at least 2 dates you can attend.";
+        document.getElementById("dates-block").scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
       if (!SUBMIT_EMAIL || SUBMIT_EMAIL.indexOf("REPLACE_WITH") !== -1 || SUBMIT_EMAIL.indexOf("@") === -1) {
         warn.textContent = "This file still needs Nathalie's email set in the code (SUBMIT_EMAIL).";
         return;
@@ -967,6 +1021,7 @@
       formData.append("_captcha", "false");
       formData.append("name", state.name);
       formData.append("attending", state.attending === "yes" ? "Yes" : state.attending === "no" ? "No" : "");
+      formData.append("dates", state.attending === "yes" ? (join(dateLabels()) || "—") : "—");
       formData.append("holidays", state.holidays.trim() || "—");
       formData.append("food", join(foodLabels()) || "—");
       formData.append("lasagna_spiciness", spiceLabel() || "—");
@@ -1039,7 +1094,6 @@
         : "Click here to understand what it is";
     });
 
-    // chip custom text input
     document.getElementById("chip-custom").addEventListener("input", (e) => {
       state.chipCustom = e.target.value;
       state.saved = false;
@@ -1055,5 +1109,4 @@
     renderAll();
   </script>
 </body>
-</html>
 </html>
