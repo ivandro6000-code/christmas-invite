@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Christmas at Nathalie's</title>
+  <style>
+    :root {
+      --ink: #1a2f24;
+      --cream: #f3eee4;
+      --paper: #faf6ef;
+      --cranberry: #8f2d3c;
+      --gold: #c4a15a;
+      --muted: #5c564c;
+      --line: #e3d8c8;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-font-smoothing: antialiased; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    button, [role="button"] { cursor: pointer; }
+    button:disabled { cursor: not-allowed; opacity: 0.55; }
+    :focus-visible { outline: 2px solid var(--cranberry); outline-offset: 3px; }
+    .hidden { display: none !important; }
+    .screen { min-height: 100dvh; }
+    .lights {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      padding: 0.75rem 1.25rem;
+    }
+    .bulb {
+      width: 0.625rem;
+      height: 0.625rem;
+      border-radius: 999px;
+      animation: bulb 2.6s ease-in-out infinite;
+    }
+    .bulb.gold { background: var(--gold); }
+    .bulb.cranberry { background: var(--cranberry); }
+    .bulb.cream { background: var(--cream); }
+    @keyframes bulb {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+    #sealed {
+      display: flex;
+      flex-direction: column;
+      background: var(--ink);
+      color: var(--cream);
+    }
+    .card-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.25rem;
+    }
+    .invite-card {
+      width: 100%;
+      max-width: 28rem;
+      background: var(--cream);
+      color: var(--ink);
+      border-radius: 1.5rem;
+      overflow: hidden;
+      box-shadow: 0 18px 50px rgba(26, 47, 36, 0.25);
+    }
+    .invite-card .hero {
+      height: 11rem;
+      background:
+        radial-gradient(ellipse at 30% 40%, rgba(196,161,90,0.35), transparent 55%),
+        linear-gradient(160deg, #2a4a3a, #1a2f24 60%, #3a2820);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+    }
+    .invite-card .body {
+      padding: 2rem 1.5rem 2.25rem;
+      text-align: center;
+    }
+    .eyebrow {
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--cranberry);
+      margin: 0;
+    }
+    .invite-card h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 6vw, 2.75rem);
+      font-weight: 500;
+      line-height: 1.05;
+      margin: 0.75rem 0 0;
+    }
+    .lead { color: var(--muted); margin: 1rem 0 0; }
+    .seal {
+      width: 4rem;
+      height: 4rem;
+      margin: 1.75rem auto 0;
+      border-radius: 999px;
+      border: 2px solid var(--gold);
+      background: var(--cranberry);
+      color: var(--cream);
+      font-family: Georgia, serif;
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: pulse 2.8s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.045); }
+    }
+    .hint { font-size: 0.875rem; color: var(--muted); margin: 0.75rem 0 0; }
+    header { background: var(--ink); color: var(--cream); }
+    header .bar {
+      max-width: 40rem;
+      margin: 0 auto;
+      padding: 0 1.25rem 1.25rem;
+    }
+    header .small {
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin: 0;
+    }
+    header .title {
+      font-family: Georgia, serif;
+      font-size: 1.5rem;
+      line-height: 1.1;
+      margin: 0.25rem 0 0;
+    }
+    main {
+      max-width: 40rem;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 4rem;
+    }
+    main h1, main h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 500;
+      line-height: 1.15;
+      margin: 0;
+    }
+    main h1 { font-size: clamp(1.75rem, 5vw, 2.4rem); }
+    main h2 { font-size: 1.35rem; margin-bottom: 0.35rem; }
+    .muted { color: var(--muted); }
+    .block {
+      margin-top: 1.75rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--line);
+    }
+    input[type="text"], input[type="email"], textarea {
+      width: 100%;
+      margin-top: 0.4rem;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      border-radius: 1rem;
+      padding: 0.85rem 1rem;
+      font: inherit;
+      color: var(--ink);
+    }
+    textarea { resize: vertical; min-height: 5rem; }
+    .dish-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+    .dish-btn, .emoji-btn, .choice {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      border-radius: 1rem;
+      color: var(--ink);
+      font: inherit;
+    }
+    .dish-btn {
+      min-height: 5.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 0.75rem 0.35rem;
+    }
+    .dish-btn .e { font-size: 2rem; line-height: 1; }
+    .dish-btn .t { font-family: Georgia, serif; font-size: 0.95rem; text-align: center; }
+    .dish-btn.on, .emoji-btn.on, .choice.on {
+      border-color: var(--cranberry);
+      background: var(--cranberry);
+      color: var(--cream);
+    }
+    .kind-block {
+      margin-top: 1.25rem;
+      padding: 1rem;
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      background: var(--paper);
+    }
+    .kind-block h3 {
+      font-family: Georgia, serif;
+      font-size: 1.1rem;
+      font-weight: 500;
+      margin: 0 0 0.25rem;
+    }
+    .emoji-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.5rem;
+      margin: 0.75rem 0 0;
+      list-style: none;
+      padding: 0;
+    }
+    .emoji-grid.three { grid-template-columns: repeat(3, 1fr); }
+    .emoji-btn {
+      min-height: 4.75rem;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      padding: 0.5rem 0.25rem;
+    }
+    .emoji-btn .e { font-size: 1.6rem; line-height: 1; }
+    .emoji-btn .t { font-size: 0.7rem; text-align: center; line-height: 1.2; }
+    .choice-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+    .choice {
+      min-height: 3.25rem;
+      padding: 0.75rem;
+      font-family: Georgia, serif;
+      font-size: 1.05rem;
+    }
+    .count {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin: 0.5rem 0 0;
+    }
+    .summary {
+      margin-top: 0.75rem;
+      font-family: Georgia, serif;
+      font-size: 1.05rem;
+    }
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 0.85rem 1.35rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      font-family: inherit;
+    }
+    .btn-primary { background: var(--cranberry); color: var(--cream); }
+    .btn-ghost {
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+    .actions .btn { flex: 1; min-width: 9rem; }
+    .done-box {
+      margin-top: 1.5rem;
+      padding: 1.25rem;
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      background: var(--paper);
+    }
+    .done-box h2 { margin-bottom: 0.5rem; }
+    #note-box {
+      width: 100%;
+      margin-top: 0.75rem;
+      border: 1px solid var(--line);
+      background: var(--cream);
+      border-radius: 0.75rem;
+      padding: 0.85rem;
+      font: inherit;
+      font-size: 0.85rem;
+      min-height: 9rem;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.75rem;
+    }
+    .tag {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 0.3rem 0.7rem;
+      font-size: 0.8rem;
+      background: var(--cream);
+    }
+    .warn {
+      color: var(--cranberry);
+      font-size: 0.875rem;
+      min-height: 1.2rem;
+      margin: 0.5rem 0 0;
+    }
+    .info-link {
+      display: inline-block;
+      margin-top: 0.5rem;
+      padding: 0;
+      border: none;
+      background: none;
+      color: var(--cranberry);
+      font: inherit;
+      font-size: 0.9rem;
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+      cursor: pointer;
+    }
+    .info-panel {
+      margin-top: 0.85rem;
+      padding: 1rem 1.1rem;
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      background: var(--paper);
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+    .info-panel p { margin: 0 0 0.65rem; }
+    .info-panel p:last-child { margin-bottom: 0; }
+    .info-panel strong { font-family: Georgia, serif; }
+    @media (max-width: 420px) {
+      .dish-grid { grid-template-columns: 1fr; }
+      .emoji-grid, .emoji-grid.three { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .bulb, .seal { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="sealed" class="screen">
+    <div class="lights" aria-hidden="true">
+      <span class="bulb gold"></span>
+      <span class="bulb cranberry"></span>
+      <span class="bulb cream"></span>
+      <span class="bulb gold"></span>
+      <span class="bulb cranberry"></span>
+      <span class="bulb cream"></span>
+      <span class="bulb gold"></span>
+      <span class="bulb cranberry"></span>
+    </div>
+    <div class="card-wrap">
+      <article class="invite-card">
+        <div class="hero" aria-hidden="true">🎄</div>
+        <div class="body">
+          <p class="eyebrow">You're invited</p>
+          <h1>Christmas at Nathalie's</h1>
+          <p class="lead">Yearly lunch at home. Short games. A gift swap if you want in.</p>
+          <button type="button" class="seal" id="break-seal" aria-label="Open the invitation">N</button>
+          <p class="hint">Break the seal</p>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <div id="page2" class="screen hidden">
+    <header>
+      <div class="lights" aria-hidden="true">
+        <span class="bulb gold"></span>
+        <span class="bulb cranberry"></span>
+        <span class="bulb cream"></span>
+        <span class="bulb gold"></span>
+        <span class="bulb cranberry"></span>
+        <span class="bulb cream"></span>
+        <span class="bulb gold"></span>
+        <span class="bulb cranberry"></span>
+      </div>
+      <div class="bar">
+        <p class="small">Yearly Christmas party</p>
+        <p class="title">At Nathalie's home</p>
+      </div>
+    </header>
+
+    <main>
+      <p class="eyebrow">The invitation</p>
+      <h1 style="margin-top:0.5rem">Come to Christmas lunch</h1>
+      <p class="lead muted" style="font-family:Georgia,serif;font-style:italic;margin-top:0.75rem">
+        Answer below so Nathalie can get your preferences right. Everyone should select what they want.
+      </p>
+
+      <section class="block">
+        <h2>Your name</h2>
+        <input type="text" id="name" maxlength="80" placeholder="Your name" autocomplete="name" />
+      </section>
+
+      <section class="block">
+        <h2>Your email</h2>
+        <p class="muted" style="margin:0.25rem 0 0;font-size:0.9rem">So Nathalie can reply to you if needed.</p>
+        <input type="email" id="email" maxlength="200" placeholder="you@example.com" autocomplete="email" />
+      </section>
+
+      <section class="block">
+        <h2>Will you be there?</h2>
+        <div class="choice-row">
+          <button type="button" class="choice" data-attend="yes">Yes</button>
+          <button type="button" class="choice" data-attend="no">No</button>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>Going away for the holidays?</h2>
+        <p class="muted" style="margin:0.25rem 0 0;font-size:0.9rem">If yes, tell Nathalie when.</p>
+        <input type="text" id="holidays" maxlength="200" placeholder="e.g. away until the 27th" />
+      </section>
+
+      <section class="block">
+        <h2>What food do you want?</h2>
+        <p class="muted" style="margin:0.25rem 0 0;font-size:0.9rem">Choose pizza, lasagna, and/or sandwich. Everyone can select.</p>
+        <div class="dish-grid" id="dishes"></div>
+        <div id="kinds"></div>
+        <p class="summary" id="food-summary"></p>
+      </section>
+
+      <section class="block">
+        <h2>What kind of chips do you like?</h2>
+        <p class="muted" style="margin:0.25rem 0 0;font-size:0.9rem">Choose 2.</p>
+        <p class="count" id="chip-count">0 of 2</p>
+        <ul class="emoji-grid three" id="chips"></ul>
+        <p class="warn" id="chip-warn"></p>
+      </section>
+
+      <section class="block">
+        <h2>What do you like to drink?</h2>
+        <p class="muted" style="margin:0.25rem 0 0;font-size:0.9rem">Choose 2.</p>
+        <p class="count" id="drink-count">0 of 2</p>
+        <ul class="emoji-grid three" id="drinks"></ul>
+        <p class="warn" id="drink-warn"></p>
+      </section>
+
+      <section class="block">
+        <h2>What activity do you want?</h2>
+        <p class="muted" style="margin:0.25rem 0 0;font-size:0.9rem">Pick the afternoon vibe you prefer.</p>
+        <div class="choice-row">
+          <button type="button" class="choice" data-activity="games">🎲 Game afternoon</button>
+          <button type="button" class="choice" data-activity="movie">🎬 Movie afternoon</button>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>Any short board games?</h2>
+        <p class="muted" style="margin:0.25rem 0 0;font-size:0.9rem">Mastermind, Connect 4, Jenga… (if we do games)</p>
+        <textarea id="games" maxlength="500" placeholder="What you can bring"></textarea>
+      </section>
+
+      <section class="block">
+        <h2>Allergies or dietary needs</h2>
+        <input type="text" id="allergies" maxlength="200" placeholder="None, or tell Nathalie what to avoid" />
+      </section>
+
+      <section class="block">
+        <h2>Gift swap?</h2>
+        <p class="muted" style="margin:0.25rem 0 0;font-size:0.9rem">Optional. Budget 7–12€. Gifts go under the tree.</p>
+        <button type="button" class="info-link" id="gift-info-btn" aria-expanded="false" aria-controls="gift-info">
+          Click here to understand what it is
+        </button>
+        <div id="gift-info" class="info-panel hidden" role="region" aria-label="What is the gift swap">
+          <p><strong>How the gift swap works</strong></p>
+          <p>The budget is from <strong>7 to 12 euros</strong>. Pick something fun and simple.</p>
+          <p>All gifts will go <strong>under the tree</strong>. Nathalie will inform you if you need to bring one.</p>
+          <p>If you join, bring one wrapped gift. At the party, gifts are shared in a swap — you pick one (or steal one already opened).</p>
+          <p>It's completely optional. You can still come to lunch even if you skip the swap.</p>
+        </div>
+        <div class="choice-row">
+          <button type="button" class="choice" data-gift="yes">Yes, I'm in</button>
+          <button type="button" class="choice" data-gift="no">Not this time</button>
+        </div>
+      </section>
+
+      <section class="block">
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="save-btn">Send answers</button>
+          <button type="button" class="btn btn-ghost" id="copy-btn">Copy note</button>
+        </div>
+        <p class="muted" style="margin:0.75rem 0 0;font-size:0.85rem">
+          Sends like a form to Nathalie's email. First time only, that inbox must confirm the link from FormSubmit.
+        </p>
+        <p class="warn" id="form-warn"></p>
+        <div id="done-box" class="done-box hidden">
+          <h2 id="done-title">Sent</h2>
+          <p class="muted" id="done-lead">Your answers were sent. You can still copy the note below if you want.</p>
+          <div class="tags" id="done-tags"></div>
+          <textarea id="note-box" readonly></textarea>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const DISHES = [
+      { id: "pizza", label: "Pizza", emoji: "🍕" },
+      { id: "lasagna", label: "Lasagna", emoji: "🍝" },
+      { id: "sandwiches", label: "Sandwich", emoji: "🥪" },
+    ];
+    const FOOD = [
+      { id: "pizza-margherita", group: "pizza", short: "Margherita", label: "Pizza · Margherita", emoji: "🍕" },
+      { id: "pizza-pepperoni", group: "pizza", short: "Pepperoni", label: "Pizza · Pepperoni", emoji: "🍖" },
+      { id: "pizza-hawaiian", group: "pizza", short: "Hawaiian", label: "Pizza · Hawaiian", emoji: "🍍" },
+      { id: "pizza-veggie", group: "pizza", short: "Veggie", label: "Pizza · Veggie", emoji: "🥦" },
+      { id: "lasagna-meat", group: "lasagna", short: "Meat", label: "Lasagna · Meat", emoji: "🥩" },
+      { id: "sandwiches", group: "sandwiches", short: "Buffet & fries", label: "Sandwich buffet & fries", emoji: "🥪" },
+    ];
+    const CHIPS = [
+      { id: "bbq", label: "BBQ", note: "Smoky", emoji: "🔥" },
+      { id: "sour", label: "Sour cream", note: "Onion", emoji: "🧅" },
+      { id: "plain", label: "Plain", note: "Salt", emoji: "🥔" },
+      { id: "camponesas", label: "Camponesas", note: "Rustic", emoji: "🌾" },
+      { id: "ketchup", label: "Ketchup", note: "Sweet", emoji: "🍅" },
+    ];
+    const DRINKS = [
+      { id: "lemonade", label: "Lemonade", emoji: "🍋" },
+      { id: "fanta", label: "Fanta", emoji: "🍊" },
+      { id: "fake", label: "Fake Fanta", emoji: "🫧" },
+      { id: "lipton", label: "Ice tea", emoji: "🍵" },
+    ];
+    const KEY = "nathalie-xmas-page-v2";
+
+    // --- SET THIS to the email where answers should arrive ---
+    const SUBMIT_EMAIL = "Ivandro6000@gmail.com";
+    // Free backend: https://formsubmit.co  (first submit sends a confirm link to that inbox)
+
+
+    // Sandboxed previews often block localStorage — fall back to memory.
+    function getStorage() {
+      try {
+        const s = window.localStorage;
+        const t = "__nathalie_storage_test__";
+        s.setItem(t, "1");
+        s.removeItem(t);
+        return s;
+      } catch (_) {
+        return null;
+      }
+    }
+    const storage = getStorage();
+
+    const state = {
+      name: "",
+      email: "",
+      attending: "",
+      holidays: "",
+      dishes: [],
+      food: [],
+      chips: [],
+      drinks: [],
+      activity: "",
+      games: "",
+      allergies: "",
+      giftSwap: "",
+      saved: false,
+    };
+
+    function load() {
+      if (!storage) return;
+      try {
+        const raw = storage.getItem(KEY);
+        if (!raw) return;
+        Object.assign(state, JSON.parse(raw));
+      } catch (_) {}
+    }
+    function save() {
+      if (!storage) return;
+      try {
+        storage.setItem(KEY, JSON.stringify(state));
+      } catch (_) {}
+    }
+
+    function toggleIn(list, id, max) {
+      if (list.includes(id)) return { list: list.filter(x => x !== id), blocked: false };
+      if (max != null && list.length >= max) return { list, blocked: true };
+      return { list: [...list, id], blocked: false };
+    }
+
+    function foodLabels() {
+      return state.food.map(id => FOOD.find(f => f.id === id)?.label).filter(Boolean);
+    }
+    function chipLabels() {
+      return state.chips.map(id => CHIPS.find(c => c.id === id)?.label).filter(Boolean);
+    }
+    function drinkLabels() {
+      return state.drinks.map(id => DRINKS.find(d => d.id === id)?.label).filter(Boolean);
+    }
+    function join(items) {
+      if (!items.length) return "";
+      if (items.length === 1) return items[0];
+      if (items.length === 2) return items[0] + " and " + items[1];
+      return items.slice(0, -1).join(", ") + " and " + items[items.length - 1];
+    }
+
+    function noteText() {
+      return [
+        "Christmas at Nathalie's — answers",
+        "",
+        "Name: " + (state.name.trim() || "—"),
+        "Email: " + (state.email.trim() || "—"),
+        "Coming: " + (state.attending === "yes" ? "Yes" : state.attending === "no" ? "No" : "—"),
+        "Holidays: " + (state.holidays.trim() || "—"),
+        "Food: " + (join(foodLabels()) || "—"),
+        "Chips: " + (join(chipLabels()) || "—"),
+        "Drinks: " + (join(drinkLabels()) || "—"),
+        "Activity: " + (state.activity === "games" ? "Game afternoon" : state.activity === "movie" ? "Movie afternoon" : "—"),
+        "Board games: " + (state.games.trim() || "—"),
+        "Allergies: " + (state.allergies.trim() || "None"),
+        "Gift swap: " + (state.giftSwap === "yes" ? "Yes" : state.giftSwap === "no" ? "No" : "—"),
+      ].join("\n");
+    }
+
+    function renderDishes() {
+      const root = document.getElementById("dishes");
+      root.innerHTML = DISHES.map(d => {
+        const on = state.dishes.includes(d.id);
+        return '<button type="button" class="dish-btn ' + (on ? "on" : "") + '" data-dish="' + d.id + '" aria-pressed="' + on + '">' +
+          '<span class="e" aria-hidden="true">' + d.emoji + '</span>' +
+          '<span class="t">' + d.label + '</span></button>';
+      }).join("");
+      root.querySelectorAll("[data-dish]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-dish");
+          if (state.dishes.includes(id)) {
+            state.dishes = state.dishes.filter(x => x !== id);
+            if (id === "sandwiches") state.food = state.food.filter(x => x !== "sandwiches");
+            else if (id === "lasagna") state.food = state.food.filter(x => x !== "lasagna-meat");
+            else state.food = state.food.filter(x => !String(x).startsWith(id + "-"));
+          } else {
+            state.dishes = state.dishes.concat([id]);
+            if (id === "sandwiches" && !state.food.includes("sandwiches")) {
+              state.food = state.food.concat(["sandwiches"]);
+            }
+            if (id === "lasagna" && !state.food.includes("lasagna-meat")) {
+              state.food = state.food.concat(["lasagna-meat"]);
+            }
+          }
+          state.saved = false;
+          save();
+          renderAll();
+        });
+      });
+    }
+
+    function renderKinds() {
+      const root = document.getElementById("kinds");
+      let html = "";
+      if (state.dishes.includes("pizza")) {
+        const cells = FOOD.filter(f => f.group === "pizza").map(item => {
+          const on = state.food.includes(item.id);
+          return '<li><button type="button" class="emoji-btn ' + (on ? "on" : "") + '" data-kind="' + item.id + '" aria-pressed="' + on + '">' +
+            '<span class="e" aria-hidden="true">' + item.emoji + '</span>' +
+            '<span class="t">' + item.short + '</span></button></li>';
+        }).join("");
+        html += '<div class="kind-block"><h3>What kind of pizza?</h3>' +
+          '<p class="muted" style="margin:0;font-size:0.85rem">Select one or more.</p>' +
+          '<ul class="emoji-grid">' + cells + '</ul></div>';
+      }
+      if (state.dishes.includes("lasagna")) {
+        html += '<div class="kind-block"><h3>Lasagna</h3>' +
+          '<p class="muted" style="margin:0;font-size:0.85rem">Meat lasagna — comes with garlic bread.</p></div>';
+      }
+      if (state.dishes.includes("sandwiches")) {
+        html += '<div class="kind-block"><h3>Sandwich buffet</h3>' +
+          '<p class="muted" style="margin:0;font-size:0.85rem">Build your own — meats, cheeses, vegetables — plus fries.</p></div>';
+      }
+      root.innerHTML = html;
+      root.querySelectorAll("[data-kind]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-kind");
+          const r = toggleIn(state.food, id);
+          state.food = r.list;
+          state.saved = false;
+          save();
+          renderAll();
+        });
+      });
+      const sum = document.getElementById("food-summary");
+      sum.textContent = foodLabels().length
+        ? join(foodLabels())
+        : state.dishes.length
+          ? "Pick a kind for pizza if you want."
+          : "";
+    }
+
+    function renderChips() {
+      const root = document.getElementById("chips");
+      root.innerHTML = CHIPS.map(c => {
+        const on = state.chips.includes(c.id);
+        return '<li><button type="button" class="emoji-btn ' + (on ? "on" : "") + '" data-chip="' + c.id + '" aria-pressed="' + on + '">' +
+          '<span class="e" aria-hidden="true">' + c.emoji + '</span>' +
+          '<span class="t"><strong>' + c.label + '</strong><br>' + c.note + '</span></button></li>';
+      }).join("");
+      document.getElementById("chip-count").textContent = state.chips.length + " of 2";
+      document.getElementById("chip-warn").textContent = "";
+      root.querySelectorAll("[data-chip]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-chip");
+          const r = toggleIn(state.chips, id, 2);
+          if (r.blocked) {
+            document.getElementById("chip-warn").textContent = "Pick only 2 — unpick one first.";
+            return;
+          }
+          state.chips = r.list;
+          state.saved = false;
+          save();
+          renderAll();
+        });
+      });
+    }
+
+    function renderDrinks() {
+      const root = document.getElementById("drinks");
+      root.innerHTML = DRINKS.map(d => {
+        const on = state.drinks.includes(d.id);
+        return '<li><button type="button" class="emoji-btn ' + (on ? "on" : "") + '" data-drink="' + d.id + '" aria-pressed="' + on + '">' +
+          '<span class="e" aria-hidden="true">' + d.emoji + '</span>' +
+          '<span class="t">' + d.label + '</span></button></li>';
+      }).join("");
+      document.getElementById("drink-count").textContent = state.drinks.length + " of 2";
+      document.getElementById("drink-warn").textContent = "";
+      root.querySelectorAll("[data-drink]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-drink");
+          const r = toggleIn(state.drinks, id, 2);
+          if (r.blocked) {
+            document.getElementById("drink-warn").textContent = "Pick only 2 — unpick one first.";
+            return;
+          }
+          state.drinks = r.list;
+          state.saved = false;
+          save();
+          renderAll();
+        });
+      });
+    }
+
+    function renderChoices() {
+      document.querySelectorAll("[data-attend]").forEach(btn => {
+        btn.classList.toggle("on", state.attending === btn.getAttribute("data-attend"));
+      });
+      document.querySelectorAll("[data-activity]").forEach(btn => {
+        btn.classList.toggle("on", state.activity === btn.getAttribute("data-activity"));
+      });
+      document.querySelectorAll("[data-gift]").forEach(btn => {
+        btn.classList.toggle("on", state.giftSwap === btn.getAttribute("data-gift"));
+      });
+    }
+
+    function renderDone() {
+      const box = document.getElementById("done-box");
+      if (!state.saved) {
+        box.classList.add("hidden");
+        return;
+      }
+      box.classList.remove("hidden");
+      const coming = state.attending === "yes";
+      document.getElementById("done-title").textContent = coming
+        ? (state.name.trim() || "You") + " is coming"
+        : state.attending === "no"
+          ? "We'll miss you" + (state.name.trim() ? ", " + state.name.trim() : "")
+          : "Saved";
+      const tags = foodLabels().concat(chipLabels()).concat(drinkLabels());
+      if (state.activity === "games") tags.push("Game afternoon");
+      if (state.activity === "movie") tags.push("Movie afternoon");
+      if (state.giftSwap) tags.push("Gift swap " + (state.giftSwap === "yes" ? "yes" : "no"));
+      document.getElementById("done-tags").innerHTML = tags.map(t =>
+        '<span class="tag">' + String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;") + '</span>'
+      ).join("");
+      document.getElementById("note-box").value = noteText();
+    }
+
+    function renderAll() {
+      renderDishes();
+      renderKinds();
+      renderChips();
+      renderDrinks();
+      renderChoices();
+      renderDone();
+    }
+
+    function bindInput(id, key) {
+      const el = document.getElementById(id);
+      el.value = state[key] || "";
+      el.addEventListener("input", () => {
+        state[key] = el.value;
+        state.saved = false;
+        save();
+        renderDone();
+      });
+    }
+
+    document.getElementById("break-seal").addEventListener("click", () => {
+      document.getElementById("sealed").classList.add("hidden");
+      document.getElementById("page2").classList.remove("hidden");
+      window.scrollTo(0, 0);
+    });
+
+    document.querySelectorAll("[data-attend]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.attending = btn.getAttribute("data-attend");
+        state.saved = false;
+        save();
+        renderChoices();
+        renderDone();
+      });
+    });
+    document.querySelectorAll("[data-activity]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.activity = btn.getAttribute("data-activity");
+        state.saved = false;
+        save();
+        renderChoices();
+        renderDone();
+      });
+    });
+    document.querySelectorAll("[data-gift]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.giftSwap = btn.getAttribute("data-gift");
+        state.saved = false;
+        save();
+        renderChoices();
+        renderDone();
+      });
+    });
+
+    document.getElementById("save-btn").addEventListener("click", async () => {
+      const warn = document.getElementById("form-warn");
+      const btn = document.getElementById("save-btn");
+      if (!state.name.trim()) {
+        warn.textContent = "Please enter your name.";
+        document.getElementById("name").focus();
+        return;
+      }
+      if (!state.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(state.email.trim())) {
+        warn.textContent = "Please enter a valid email address.";
+        document.getElementById("email").focus();
+        return;
+      }
+      if (!state.attending) {
+        warn.textContent = "Please say if you are coming.";
+        return;
+      }
+      if (!SUBMIT_EMAIL || SUBMIT_EMAIL.indexOf("REPLACE_WITH") !== -1 || SUBMIT_EMAIL.indexOf("@") === -1) {
+        warn.textContent = "This file still needs Nathalie's email set in the code (SUBMIT_EMAIL).";
+        return;
+      }
+      warn.textContent = "";
+      state.name = state.name.trim();
+      state.email = state.email.trim();
+      btn.disabled = true;
+      btn.textContent = "Sending…";
+
+      const formData = new FormData();
+      formData.append("_subject", "Christmas at Nathalie's — answer from " + state.name);
+      formData.append("_template", "table");
+      formData.append("_captcha", "false");
+      formData.append("name", state.name);
+      formData.append("email", state.email);
+      formData.append("attending", state.attending === "yes" ? "Yes" : state.attending === "no" ? "No" : "");
+      formData.append("holidays", state.holidays.trim() || "—");
+      formData.append("food", join(foodLabels()) || "—");
+      formData.append("chips", join(chipLabels()) || "—");
+      formData.append("drinks", join(drinkLabels()) || "—");
+      formData.append("activity", state.activity === "games" ? "Game afternoon" : state.activity === "movie" ? "Movie afternoon" : "—");
+      formData.append("games", state.games.trim() || "—");
+      formData.append("allergies", state.allergies.trim() || "None");
+      formData.append("gift_swap", state.giftSwap === "yes" ? "Yes" : state.giftSwap === "no" ? "No" : "—");
+      formData.append("full_note", noteText());
+
+      try {
+        const res = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(SUBMIT_EMAIL), {
+          method: "POST",
+          headers: {
+            "Accept": "application/json",
+          },
+          referrerPolicy: "origin",
+          body: formData,
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(data.message || ("Could not send (" + res.status + ")"));
+        }
+        state.saved = true;
+        save();
+        renderDone();
+        document.getElementById("done-title").textContent =
+          state.attending === "yes"
+            ? (state.name || "You") + " is coming — sent"
+            : "Answers sent";
+        document.getElementById("done-lead").textContent =
+          "Nathalie should get an email with these answers. First time only, she must confirm the FormSubmit link in her inbox.";
+        document.getElementById("done-box").scrollIntoView({ behavior: "smooth", block: "start" });
+      } catch (err) {
+        warn.textContent = (err && err.message)
+          ? err.message + " — you can still use Copy note."
+          : "Could not send. Use Copy note and message Nathalie.";
+        state.saved = true;
+        save();
+        renderDone();
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Send answers";
+      }
+    });
+
+    document.getElementById("copy-btn").addEventListener("click", async () => {
+      const text = noteText();
+      try {
+        await navigator.clipboard.writeText(text);
+        document.getElementById("copy-btn").textContent = "Copied";
+        setTimeout(() => { document.getElementById("copy-btn").textContent = "Copy note for Nathalie"; }, 1500);
+      } catch (_) {
+        state.saved = true;
+        save();
+        renderDone();
+        document.getElementById("note-box").focus();
+        document.getElementById("note-box").select();
+      }
+    });
+
+    document.getElementById("gift-info-btn").addEventListener("click", () => {
+      const panel = document.getElementById("gift-info");
+      const btn = document.getElementById("gift-info-btn");
+      const open = panel.classList.toggle("hidden") === false;
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.textContent = open
+        ? "Hide gift swap explanation"
+        : "Click here to understand what it is";
+    });
+
+    load();
+    bindInput("name", "name");
+    bindInput("email", "email");
+    bindInput("holidays", "holidays");
+    bindInput("games", "games");
+    bindInput("allergies", "allergies");
+    renderAll();
+  </script>
+</body>
+</html>
