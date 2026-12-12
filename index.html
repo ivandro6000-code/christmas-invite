@@ -13,21 +13,58 @@
       --gold: #c4a15a;
       --muted: #5c564c;
       --line: #e3d8c8;
+      --bg-deep: #0d1b2a;
+      --bg-mid: #1b263b;
+      --bg-soft: #24354d;
     }
     * { box-sizing: border-box; }
     html { -webkit-font-smoothing: antialiased; }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-      background: var(--cream);
+      background:
+        radial-gradient(ellipse at 20% 0%, rgba(196, 161, 90, 0.10), transparent 55%),
+        radial-gradient(ellipse at 80% 100%, rgba(143, 45, 60, 0.12), transparent 60%),
+        linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-mid) 55%, var(--bg-soft) 100%);
+      background-attachment: fixed;
       color: var(--ink);
       line-height: 1.45;
+      position: relative;
+      overflow-x: hidden;
     }
     button, [role="button"] { cursor: pointer; }
     button:disabled { cursor: not-allowed; opacity: 0.55; }
     :focus-visible { outline: 2px solid var(--cranberry); outline-offset: 3px; }
     .hidden { display: none !important; }
-    .screen { min-height: 100dvh; }
+    .screen { min-height: 100dvh; position: relative; z-index: 1; }
+
+    /* --- Falling snow layer --- */
+    #snow {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background: transparent;
+    }
+    .flake {
+      position: absolute;
+      top: -5vh;
+      color: #ffffff;
+      opacity: 0.9;
+      will-change: transform;
+      animation-name: fall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+      text-shadow: 0 0 6px rgba(255, 255, 255, 0.85);
+      user-select: none;
+    }
+    .flake.gold { color: var(--gold); opacity: 0.75; text-shadow: 0 0 8px rgba(196,161,90,0.9); }
+    @keyframes fall {
+      0%   { transform: translate3d(0, -5vh, 0) rotate(0deg); }
+      100% { transform: translate3d(var(--drift, 0px), 110vh, 0) rotate(360deg); }
+    }
+
     .lights {
       display: flex;
       justify-content: center;
@@ -67,7 +104,7 @@
       color: var(--ink);
       border-radius: 1.5rem;
       overflow: hidden;
-      box-shadow: 0 18px 50px rgba(26, 47, 36, 0.25);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
     }
     .invite-card .hero {
       height: 11rem;
@@ -118,7 +155,7 @@
       50% { transform: scale(1.045); }
     }
     .hint { font-size: 0.875rem; color: var(--muted); margin: 0.75rem 0 0; }
-    header { background: var(--ink); color: var(--cream); }
+    header { background: var(--ink); color: var(--cream); position: relative; z-index: 1; }
     header .bar {
       max-width: 40rem;
       margin: 0 auto;
@@ -141,30 +178,35 @@
       max-width: 40rem;
       margin: 0 auto;
       padding: 1.75rem 1.25rem 4rem;
+      position: relative;
+      z-index: 1;
+      color: var(--cream);
     }
     main h1, main h2 {
       font-family: Georgia, "Times New Roman", serif;
       font-weight: 500;
       line-height: 1.15;
       margin: 0;
+      color: var(--cream);
     }
     main h1 { font-size: clamp(1.75rem, 5vw, 2.4rem); }
     main h2 { font-size: 1.35rem; margin-bottom: 0.35rem; }
-    .muted { color: var(--muted); }
+    .muted { color: #b9c3cf; }
+    main .muted, main .lead { color: #b9c3cf; }
     .block {
       margin-top: 1.75rem;
       padding-top: 1.5rem;
-      border-top: 1px solid var(--line);
+      border-top: 1px solid rgba(227, 216, 200, 0.15);
     }
     input[type="text"], textarea {
       width: 100%;
       margin-top: 0.4rem;
-      border: 1px solid var(--line);
-      background: var(--paper);
+      border: 1px solid #3a4a5e;
+      background: #eef1f5;
       border-radius: 1rem;
       padding: 0.85rem 1rem;
       font: inherit;
-      color: var(--ink);
+      color: #1a2f24;
     }
     textarea { resize: vertical; min-height: 5rem; }
     .dish-grid {
@@ -174,10 +216,10 @@
       margin-top: 1rem;
     }
     .dish-btn, .emoji-btn, .choice {
-      border: 1px solid var(--line);
-      background: var(--paper);
+      border: 1px solid rgba(227, 216, 200, 0.22);
+      background: rgba(250, 246, 239, 0.08);
       border-radius: 1rem;
-      color: var(--ink);
+      color: var(--cream);
       font: inherit;
     }
     .dish-btn {
@@ -199,16 +241,19 @@
     .kind-block {
       margin-top: 1.25rem;
       padding: 1rem;
-      border: 1px solid var(--line);
+      border: 1px solid rgba(227, 216, 200, 0.18);
       border-radius: 1rem;
-      background: var(--paper);
+      background: rgba(250, 246, 239, 0.06);
+      color: var(--cream);
     }
     .kind-block h3 {
       font-family: Georgia, serif;
       font-size: 1.1rem;
       font-weight: 500;
       margin: 0 0 0.25rem;
+      color: var(--cream);
     }
+    .kind-block .muted { color: #b9c3cf; }
     .emoji-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -245,13 +290,14 @@
     }
     .count {
       font-size: 0.85rem;
-      color: var(--muted);
+      color: #b9c3cf;
       margin: 0.5rem 0 0;
     }
     .summary {
       margin-top: 0.75rem;
       font-family: Georgia, serif;
       font-size: 1.05rem;
+      color: var(--cream);
     }
     .btn {
       border: none;
@@ -263,9 +309,9 @@
     }
     .btn-primary { background: var(--cranberry); color: var(--cream); }
     .btn-ghost {
-      background: var(--paper);
-      color: var(--ink);
-      border: 1px solid var(--line);
+      background: rgba(250, 246, 239, 0.08);
+      color: var(--cream);
+      border: 1px solid rgba(227, 216, 200, 0.25);
     }
     .actions {
       display: flex;
@@ -277,16 +323,18 @@
     .done-box {
       margin-top: 1.5rem;
       padding: 1.25rem;
-      border: 1px solid var(--line);
+      border: 1px solid rgba(227, 216, 200, 0.18);
       border-radius: 1rem;
-      background: var(--paper);
+      background: rgba(250, 246, 239, 0.06);
+      color: var(--cream);
     }
-    .done-box h2 { margin-bottom: 0.5rem; }
+    .done-box h2 { margin-bottom: 0.5rem; color: var(--cream); }
     #note-box {
       width: 100%;
       margin-top: 0.75rem;
-      border: 1px solid var(--line);
-      background: var(--cream);
+      border: 1px solid #3a4a5e;
+      background: #eef1f5;
+      color: #1a2f24;
       border-radius: 0.75rem;
       padding: 0.85rem;
       font: inherit;
@@ -300,14 +348,15 @@
       margin-top: 0.75rem;
     }
     .tag {
-      border: 1px solid var(--line);
+      border: 1px solid rgba(227, 216, 200, 0.20);
       border-radius: 999px;
       padding: 0.3rem 0.7rem;
       font-size: 0.8rem;
-      background: var(--cream);
+      background: rgba(250, 246, 239, 0.10);
+      color: var(--cream);
     }
     .warn {
-      color: var(--cranberry);
+      color: #ff9aa8;
       font-size: 0.875rem;
       min-height: 1.2rem;
       margin: 0.5rem 0 0;
@@ -318,7 +367,7 @@
       padding: 0;
       border: none;
       background: none;
-      color: var(--cranberry);
+      color: #e8a0ac;
       font: inherit;
       font-size: 0.9rem;
       text-decoration: underline;
@@ -328,28 +377,32 @@
     .info-panel {
       margin-top: 0.85rem;
       padding: 1rem 1.1rem;
-      border: 1px solid var(--line);
+      border: 1px solid rgba(227, 216, 200, 0.18);
       border-radius: 1rem;
-      background: var(--paper);
+      background: rgba(250, 246, 239, 0.06);
       font-size: 0.95rem;
-      color: var(--ink);
+      color: var(--cream);
     }
     .info-panel p { margin: 0 0 0.65rem; }
     .info-panel p:last-child { margin-bottom: 0; }
-    .info-panel strong { font-family: Georgia, serif; }
+    .info-panel strong { font-family: Georgia, serif; color: var(--cream); }
+    .info-panel .muted { color: #b9c3cf; }
     .subfield {
       margin-top: 1rem;
       padding: 1rem;
-      border: 1px solid var(--line);
+      border: 1px solid rgba(227, 216, 200, 0.18);
       border-radius: 1rem;
-      background: var(--paper);
+      background: rgba(250, 246, 239, 0.06);
+      color: var(--cream);
     }
     .subfield h3 {
       font-family: Georgia, serif;
       font-size: 1rem;
       font-weight: 500;
       margin: 0 0 0.25rem;
+      color: var(--cream);
     }
+    .subfield .muted { color: #b9c3cf; }
     @media (max-width: 420px) {
       .dish-grid { grid-template-columns: 1fr; }
       .emoji-grid, .emoji-grid.three { grid-template-columns: repeat(2, 1fr); }
@@ -357,10 +410,13 @@
     }
     @media (prefers-reduced-motion: reduce) {
       .bulb, .seal { animation: none; }
+      #snow { display: none; }
     }
   </style>
 </head>
 <body>
+  <div id="snow" aria-hidden="true"></div>
+
   <div id="sealed" class="screen">
     <div class="lights" aria-hidden="true">
       <span class="bulb gold"></span>
@@ -586,6 +642,31 @@
     const SUBMIT_EMAIL = "nathalie.brisson.tdsb@gmail.com";
     // Free backend: https://formsubmit.co  (first submit sends a confirm link to that inbox)
 
+
+    // --- Falling snow ---
+    (function snow() {
+      if (!window.matchMedia) return;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const root = document.getElementById("snow");
+      if (!root) return;
+      const count = window.innerWidth < 600 ? 28 : 55;
+      const frag = document.createDocumentFragment();
+      for (let i = 0; i < count; i++) {
+        const flake = document.createElement("span");
+        flake.className = "flake" + (Math.random() < 0.18 ? " gold" : "");
+        flake.textContent = Math.random() < 0.5 ? "❄" : "•";
+        const size = 8 + Math.random() * 14;
+        flake.style.left = (Math.random() * 100) + "vw";
+        flake.style.fontSize = size + "px";
+        flake.style.setProperty("--drift", ((Math.random() - 0.5) * 120) + "px");
+        const duration = 7 + Math.random() * 9;
+        flake.style.animationDuration = duration + "s";
+        flake.style.animationDelay = (-Math.random() * duration) + "s";
+        flake.style.opacity = (0.35 + Math.random() * 0.45).toFixed(2);
+        frag.appendChild(flake);
+      }
+      root.appendChild(frag);
+    })();
 
     // Sandboxed previews often block localStorage — fall back to memory.
     function getStorage() {
