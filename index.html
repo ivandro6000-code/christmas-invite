@@ -156,7 +156,7 @@
       padding-top: 1.5rem;
       border-top: 1px solid var(--line);
     }
-    input[type="text"], input[type="email"], textarea {
+    input[type="text"], textarea {
       width: 100%;
       margin-top: 0.4rem;
       border: 1px solid var(--line);
@@ -402,12 +402,6 @@
       </section>
 
       <section class="block">
-        <h2>Your email</h2>
-        <p class="muted" style="margin:0.25rem 0 0;font-size:0.9rem">So Nathalie can reply to you if needed.</p>
-        <input type="email" id="email" maxlength="200" placeholder="you@example.com" autocomplete="email" />
-      </section>
-
-      <section class="block">
         <h2>Will you be there?</h2>
         <div class="choice-row">
           <button type="button" class="choice" data-attend="yes">Yes</button>
@@ -533,7 +527,7 @@
     const KEY = "nathalie-xmas-page-v2";
 
     // --- SET THIS to the email where answers should arrive ---
-    const SUBMIT_EMAIL = "Ivandro6000@gmail.com";
+    const SUBMIT_EMAIL = "nathalie.brisson.tdsb@gmail.com";
     // Free backend: https://formsubmit.co  (first submit sends a confirm link to that inbox)
 
 
@@ -553,7 +547,6 @@
 
     const state = {
       name: "",
-      email: "",
       attending: "",
       holidays: "",
       dishes: [],
@@ -609,7 +602,6 @@
         "Christmas at Nathalie's — answers",
         "",
         "Name: " + (state.name.trim() || "—"),
-        "Email: " + (state.email.trim() || "—"),
         "Coming: " + (state.attending === "yes" ? "Yes" : state.attending === "no" ? "No" : "—"),
         "Holidays: " + (state.holidays.trim() || "—"),
         "Food: " + (join(foodLabels()) || "—"),
@@ -844,11 +836,6 @@
         document.getElementById("name").focus();
         return;
       }
-      if (!state.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(state.email.trim())) {
-        warn.textContent = "Please enter a valid email address.";
-        document.getElementById("email").focus();
-        return;
-      }
       if (!state.attending) {
         warn.textContent = "Please say if you are coming.";
         return;
@@ -859,7 +846,6 @@
       }
       warn.textContent = "";
       state.name = state.name.trim();
-      state.email = state.email.trim();
       btn.disabled = true;
       btn.textContent = "Sending…";
 
@@ -868,7 +854,6 @@
       formData.append("_template", "table");
       formData.append("_captcha", "false");
       formData.append("name", state.name);
-      formData.append("email", state.email);
       formData.append("attending", state.attending === "yes" ? "Yes" : state.attending === "no" ? "No" : "");
       formData.append("holidays", state.holidays.trim() || "—");
       formData.append("food", join(foodLabels()) || "—");
@@ -943,7 +928,6 @@
 
     load();
     bindInput("name", "name");
-    bindInput("email", "email");
     bindInput("holidays", "holidays");
     bindInput("games", "games");
     bindInput("allergies", "allergies");
