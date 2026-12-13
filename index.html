@@ -89,17 +89,19 @@
       flex-direction: column;
       background: var(--ink);
       color: var(--cream);
+      min-height: 100dvh;
     }
     .card-wrap {
       flex: 1;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 2rem 1.25rem;
+      padding: 0.75rem 1rem;
     }
+    #sealed .lights { padding: 0.4rem 1rem; }
     .invite-card {
       width: 100%;
-      max-width: 28rem;
+      max-width: 26rem;
       background: var(--cream);
       color: var(--ink);
       border-radius: 1.5rem;
@@ -107,17 +109,17 @@
       box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
     }
     .invite-card .hero {
-      height: 11rem;
+      height: 5rem;
       background:
         radial-gradient(ellipse at 30% 40%, rgba(196,161,90,0.35), transparent 55%),
         linear-gradient(160deg, #2a4a3a, #1a2f24 60%, #3a2820);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 3.5rem;
+      font-size: 2.5rem;
     }
     .invite-card .body {
-      padding: 2rem 1.5rem 2.25rem;
+      padding: 1rem 1.25rem 1.25rem;
       text-align: center;
     }
     .eyebrow {
@@ -129,22 +131,31 @@
     }
     .invite-card h1 {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(2rem, 6vw, 2.75rem);
+      font-size: clamp(1.5rem, 5vw, 1.9rem);
       font-weight: 500;
       line-height: 1.05;
-      margin: 0.75rem 0 0;
+      margin: 0.4rem 0 0;
     }
-    .lead { color: var(--muted); margin: 1rem 0 0; }
+    .lead {
+      color: var(--muted);
+      margin: 0.55rem 0 0;
+      font-size: 0.82rem;
+      line-height: 1.35;
+    }
+    .invite-card .lead strong {
+      color: var(--cranberry);
+      font-family: Georgia, serif;
+    }
     .seal {
-      width: 4rem;
-      height: 4rem;
-      margin: 1.75rem auto 0;
+      width: 3rem;
+      height: 3rem;
+      margin: 0.9rem auto 0;
       border-radius: 999px;
       border: 2px solid var(--gold);
       background: var(--cranberry);
       color: var(--cream);
       font-family: Georgia, serif;
-      font-size: 1.5rem;
+      font-size: 1.15rem;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -154,7 +165,7 @@
       0%, 100% { transform: scale(1); }
       50% { transform: scale(1.045); }
     }
-    .hint { font-size: 0.875rem; color: var(--muted); margin: 0.75rem 0 0; }
+    .hint { font-size: 0.75rem; color: var(--muted); margin: 0.4rem 0 0; }
     header { background: var(--ink); color: var(--cream); position: relative; z-index: 1; }
     header .bar {
       max-width: 40rem;
@@ -428,781 +439,20 @@
       <span class="bulb gold"></span>
       <span class="bulb cranberry"></span>
     </div>
-<div class="card-wrap">
-  <article class="invite-card">
-    <div class="hero" aria-hidden="true">🎄</div>
-    <div class="body">
-      <p class="eyebrow">You're invited</p>
-      <h1>Christmas at Nathalie's</h1>
+    <div class="card-wrap">
+      <article class="invite-card">
+        <div class="hero" aria-hidden="true">🎄</div>
+        <div class="body">
+          <p class="eyebrow">You're invited</p>
+          <h1>Christmas at Nathalie's</h1>
+
+          <p class="lead">Christmas is coming and we need to celebrate it somehow 🎅🎄.</p>
+          <p class="lead">This time of the year is about caring for others, spending time together, having fun, and being happy and loved. 🥰</p>
+          <p class="lead">Nathalie wants to help celebrate this date in the best way possible. ⭐</p>
+          <p class="lead">Are you ready to have an unforgettable afternoon with a Christmas atmosphere? 🎄</p>
+          <p class="lead">Are you ready to eat a delicious lunch 😋, to play memorable board games 🎲, to have fun with interactive games on Nintendo Wii 🎮 and to laugh with a Christmas game 🎁?</p>
+          <p class="lead">Yes? So come to Nathalie’s house on <strong>December 19 at 13:00</strong>. Join us, for a wonderful Christmas afternoon, in the company of everyone. 🤗</p>
 
-      <p class="lead">Christmas is coming and we need to celebrate it somehow 🎅🎄.</p>
-      <p class="lead">This time of the year is about caring for others, spending time together, having fun, and being happy and loved. 🥰</p>
-      <p class="lead">Nathalie wants to help celebrate this date in the best way possible. ⭐</p>
-      <p class="lead">Are you ready to have an unforgettable afternoon with a Christmas atmosphere? 🎄</p>
-      <p class="lead">Are you ready to eat a delicious lunch 😋, to play memorable board games 🎲, to have fun with interactive games on Nintendo Wii 🎮 and to laugh with a Christmas game 🎁?</p>
-      <p class="lead">Yes? So come to Nathalie’s house on <strong>December 19 at 13:00</strong>. Join us, for a wonderful Christmas afternoon, in the company of everyone. 🤗</p>
-
-      <button type="button" class="seal" id="break-seal" aria-label="Open the invitation">N</button>
-      <p class="hint">Break the seal</p>
-    </div>
-  </article>
-</div><div class="card-wrap">
-  <article class="invite-card">
-    <div class="hero" aria-hidden="true">🎄</div>
-    <div class="body">
-      <p class="eyebrow">You're invited</p>
-      <h1>Christmas at Nathalie's</h1>
-
-      <p class="lead">Christmas is coming and we need to celebrate it somehow 🎅🎄.</p>
-      <p class="lead">This time of the year is about caring for others, spending time together, having fun, and being happy and loved. 🥰</p>
-      <p class="lead">Nathalie wants to help celebrate this date in the best way possible. ⭐</p>
-      <p class="lead">Are you ready to have an unforgettable afternoon with a Christmas atmosphere? 🎄</p>
-      <p class="lead">Are you ready to eat a delicious lunch 😋, to play memorable board games 🎲, to have fun with interactive games on Nintendo Wii 🎮 and to laugh with a Christmas game 🎁?</p>
-      <p class="lead">Yes? So come to Nathalie’s house on <strong>December 19 at 13:00</strong>. Join us, for a wonderful Christmas afternoon, in the company of everyone. 🤗</p>
-
-      <button type="button" class="seal" id="break-seal" aria-label="Open the invitation">N</button>
-      <p class="hint">Break the seal</p>
-    </div>
-  </article>
-</div><div class="card-wrap">
-  <article class="invite-card">
-    <div class="hero" aria-hidden="true">🎄</div>
-    <div class="body">
-      <p class="eyebrow">You're invited</p>
-      <h1>Christmas at Nathalie's</h1>
-
-      <p class="lead">Christmas is coming and we need to celebrate it somehow 🎅🎄.</p>
-      <p class="lead">This time of the year is about caring for others, spending time together, having fun, and being happy and loved. 🥰</p>
-      <p class="lead">Nathalie wants to help celebrate this date in the best way possible. ⭐</p>
-      <p class="lead">Are you ready to have an unforgettable afternoon with a Christmas atmosphere? 🎄</p>
-      <p class="lead">Are you ready to eat a delicious lunch 😋, to play memorable board games 🎲, to have fun with interactive games on Nintendo Wii 🎮 and to laugh with a Christmas game 🎁?</p>
-      <p class="lead">Yes? So come to Nathalie’s house on <strong>December 19 at 13:00</strong>. Join us, for a wonderful Christmas afternoon, in the company of everyone. 🤗</p>
-
-      <button type="button" class="seal" id="break-seal" aria-label="Open the invitation">N</button>
-      <p class="hint">Break the seal</p>
-    </div>
-  </article>
-</div><div class="card-wrap">
-  <article class="invite-card">
-    <div class="hero" aria-hidden="true">🎄</div>
-    <div class="body">
-      <p class="eyebrow">You're invited</p>
-      <h1>Christmas at Nathalie's</h1>
-
-      <p class="lead">Christmas is coming and we need to celebrate it somehow 🎅🎄.</p>
-      <p class="lead">This time of the year is about caring for others, spending time together, having fun, and being happy and loved. 🥰</p>
-      <p class="lead">Nathalie wants to help celebrate this date in the best way possible. ⭐</p>
-      <p class="lead">Are you ready to have an unforgettable afternoon with a Christmas atmosphere? 🎄</p>
-      <p class="lead">Are you ready to eat a delicious lunch 😋, to play memorable board games 🎲, to have fun with interactive games on Nintendo Wii 🎮 and to laugh with a Christmas game 🎁?</p>
-      <p class="lead">Yes? So come to Nathalie’s house on <strong>December 19 at 13:00</strong>. Join us, for a wonderful Christmas afternoon, in the company of everyone. 🤗</p>
-
-      <button type="button" class="seal" id="break-seal" aria-label="Open the invitation">N</button>
-      <p class="hint">Break the seal</p>
-    </div>
-  </article>
-</div><div class="card-wrap">
-  <article class="invite-card">
-    <div class="hero" aria-hidden="true">🎄</div>
-    <div class="body">
-      <p class="eyebrow">You're invited</p>
-      <h1>Christmas at Nathalie's</h1>
-
-      <p class="lead">Christmas is coming and we need to celebrate it somehow 🎅🎄.</p>
-      <p class="lead">This time of the year is about caring for others, spending time together, having fun, and being happy and loved. 🥰</p>
-      <p class="lead">Nathalie wants to help celebrate this date in the best way possible. ⭐</p>
-      <p class="lead">Are you ready to have an unforgettable afternoon with a Christmas atmosphere? 🎄</p>
-      <p class="lead">Are you ready to eat a delicious lunch 😋, to play memorable board games 🎲, to have fun with interactive games on Nintendo Wii 🎮 and to laugh with a Christmas game 🎁?</p>
-      <p class="lead">Yes? So come to Nathalie’s house on <strong>December 19 at 13:00</strong>. Join us, for a wonderful Christmas afternoon, in the company of everyone. 🤗</p>
-
-      <button type="button" class="seal" id="break-seal" aria-label="Open the invitation">N</button>
-      <p class="hint">Break the seal</p>
-    </div>
-  </article>
-</div><div class="card-wrap">
-  <article class="invite-card">
-    <div class="hero" aria-hidden="true">🎄</div>
-    <div class="body">
-      <p class="eyebrow">You're invited</p>
-      <h1>Christmas at Nathalie's</h1>
-
-      <p class="lead">Christmas is coming and we need to celebrate it somehow 🎅🎄.</p>
-      <p class="lead">This time of the year is about caring for others, spending time together, having fun, and being happy and loved. 🥰</p>
-      <p class="lead">Nathalie wants to help celebrate this date in the best way possible. ⭐</p>
-      <p class="lead">Are you ready to have an unforgettable afternoon with a Christmas atmosphere? 🎄</p>
-      <p class="lead">Are you ready to eat a delicious lunch 😋, to play memorable board games 🎲, to have fun with interactive games on Nintendo Wii 🎮 and to laugh with a Christmas game 🎁?</p>
-      <p class="lead">Yes? So come to Nathalie’s house on <strong>December 19 at 13:00</strong>. Join us, for a wonderful Christmas afternoon, in the company of everyone. 🤗</p>
-
-      <button type="button" class="seal" id="break-seal" aria-label="Open the invitation">N</button>
-      <p class="hint">Break the seal</p>
-    </div>
-  </article>
-</div><div class="card-wrap">
-  <article class="invite-card">
-    <div class="hero" aria-hidden="true">🎄</div>
-    <div class="body">
-      <p class="eyebrow">You're invited</p>
-      <h1>Christmas at Nathalie's</h1>
-
-      <p class="lead">Christmas is coming and we need to celebrate it somehow 🎅🎄.</p>
-      <p class="lead">This time of the year is about caring for others, spending time together, having fun, and being happy and loved. 🥰</p>
-      <p class="lead">Nathalie wants to help celebrate this date in the best way possible. ⭐</p>
-      <p class="lead">Are you ready to have an unforgettable afternoon with a Christmas atmosphere? 🎄</p>
-      <p class="lead">Are you ready to eat a delicious lunch 😋, to play memorable board games 🎲, to have fun with interactive games on Nintendo Wii 🎮 and to laugh with a Christmas game 🎁?</p>
-      <p class="lead">Yes? So come to Nathalie’s house on <strong>December 19 at 13:00</strong>. Join us, for a wonderful Christmas afternoon, in the company of everyone. 🤗</p>
-
-      <button type="button" class="seal" id="break-seal" aria-label="Open the invitation">N</button>
-      <p class="hint">Break the seal</p>
-    </div>
-  </article>
-</div><div class="card-wrap">
-  <article class="invite-card">
-    <div class="hero" aria-hidden="true">🎄</div>
-    <div class="body">
-      <p class="eyebrow">You're invited</p>
-      <h1>Christmas at Nathalie's</h1>
-
-      <p class="lead">Christmas is coming and we need to celebrate it somehow 🎅🎄.</p>
-      <p class="lead">This time of the year is about caring for others, spending time together, having fun, and being happy and loved. 🥰</p>
-      <p class="lead">Nathalie wants to help celebrate this date in the best way possible. ⭐</p>
-      <p class="lead">Are you ready to have an unforgettable afternoon with a Christmas atmosphere? 🎄</p>
-      <p class="lead">Are you ready to eat a delicious lunch 😋, to play memorable board games 🎲, to have fun with interactive games on Nintendo Wii 🎮 and to laugh with a Christmas game 🎁?</p>
-      <p class="lead">Yes? So come to Nathalie’s house on <strong>December 19 at 13:00</strong>. Join us, for a wonderful Christmas afternoon, in the company of everyone. 🤗</p>
-
-      <button type="button" class="seal" id="break-seal" aria-label="Open the invitation">N</button>
-      <p class="hint">Break the seal</p>
-    </div>
-  </article>
-</div><div class="card-wrap">
-  <article class="invite-card">
-    <div class="hero" aria-hidden="true">🎄</div>
-    <div class="body">
-      <p class="eyebrow">You're invited</p>
-      <h1>Christmas at Nathalie's</h1>
-
-      <p class="lead">Christmas is coming and we need to celebrate it somehow 🎅🎄.</p>
-      <p class="lead">This time of the year is about caring for others, spending time together, having fun, and being happy and loved. 🥰</p>
-      <p class="lead">Nathalie wants to help celebrate this date in the best way possible. ⭐</p>
-      <p class="lead">Are you ready to have an unforgettable afternoon with a Christmas atmosphere? 🎄</p>
-      <p class="lead">Are you ready to eat a delicious lunch 😋, to play memorable board games 🎲, to have fun with interactive games on Nintendo Wii 🎮 and to laugh with a Christmas game 🎁?</p>
-      <p class="lead">Yes? So come to Nathalie’s house on <strong>December 19 at 13:00</strong>. Join us, for a wonderful Christmas afternoon, in the company of everyone. 🤗</p>
-
-      <button type="button" class="seal" id="break-seal" aria-label="Open the invitation">N</button>
-      <p class="hint">Break the seal</p>
-    </div>
-  </article>
-</div><div class="card-wrap">
-  <article class="invite-card">
-    <div class="hero" aria-hidden="true">🎄</div>
-    <div class="body">
-      <p class="eyebrow">You're invited</p>
-      <h1>Christmas at Nathalie's</h1>
-
-      <p class="lead">Christmas is coming and we need to celebrate it somehow 🎅🎄.</p>
-      <p class="lead">This time of the year is about caring for others, spending time together, having fun, and being happy and loved. 🥰</p>
-      <p class="lead">Nathalie wants to help celebrate this date in the best way possible. ⭐</p>
-      <p class="lead">Are you ready to have an unforgettable afternoon with a Christmas atmosphere? 🎄</p>
-      <p class="lead">Are you ready to eat a delicious lunch 😋, to play memorable board games 🎲, to have fun with interactive games on Nintendo Wii 🎮 and to laugh with a Christmas game 🎁?</p>
-      <p class="lead">Yes? So come to Nathalie’s house on <strong>December 19 at 13:00</strong>. Join us, for a wonderful Christmas afternoon, in the company of everyone. 🤗</p>
-
-      <button type="button" class="seal" id="break-seal" aria-label="Open the invitation">N</button>
-      <p class="hint">Break the seal</p>
-    </div>
-  </article>
-</div><div class="card-wrap">
-  <article class="invite-card">
-    <div class="hero" aria-hidden="true">🎄</div>
-    <div class="body">
-      <p class="eyebrow">You're invited</p>
-      <h1>Christmas at Nathalie's</h1>
-
-      <p class="lead">Christmas is coming and we need to celebrate it somehow 🎅🎄.</p>
-      <p class="lead">This time of the year is about caring for others, spending time together, having fun, and being happy and loved. 🥰</p>
-      <p class="lead">Nathalie wants to help celebrate this date in the best way possible. ⭐</p>
-      <p class="lead">Are you ready to have an unforgettable afternoon with a Christmas atmosphere? 🎄</p>
-      <p class="lead">Are you ready to eat a delicious lunch 😋, to play memorable board games 🎲, to have fun with interactive games on Nintendo Wii 🎮 and to laugh with a Christmas game 🎁?</p>
-      <p class="lead">Yes? So come to Nathalie’s house on <strong>December 19 at 13:00</strong>. Join us, for a wonderful Christmas afternoon, in the company of everyone. 🤗</p>
-
-      <button type="button" class="seal" id="break-seal" aria-label="Open the invitation">N</button>
-      <p class="hint">Break the seal</p>
-    </div>
-  </article>
-</div><div class="card-wrap">
-  <article class="invite-card">
-    <div class="hero" aria-hidden="true">🎄</div>
-    <div class="body">
-      <p class="eyebrow">You're invited</p>
-      <h1>Christmas at Nathalie's</h1>
-
-      <p class="lead">Christmas is coming and we need to celebrate it somehow 🎅🎄.</p>
-      <p class="lead">This time of the year is about caring for others, spending time together, having fun, and being happy and loved. 🥰</p>
-      <p class="lead">Nathalie wants to help celebrate this date in the best way possible. ⭐</p>
-      <p class="lead">Are you ready to have an unforgettable afternoon with a Christmas atmosphere? 🎄</p>
-      <p class="lead">Are you ready to eat a delicious lunch 😋, to play memorable board games 🎲, to have fun with interactive games on Nintendo Wii 🎮 and to laugh with a Christmas game 🎁?</p>
-      <p class="lead">Yes? So come to Nathalie’s house on <strong>December 19 at 13:00</strong>. Join us, for a wonderful Christmas afternoon, in the company of everyone. 🤗</p>
-
-      <button type="button" class="seal" id="break-seal" aria-label="Open the invitation">N</button>
-      <p class="hint">Break the seal</p>
-    </div>
-  </article>
-</div><div class="card-wrap">
-  <article class="invite-card">
-    <div class="hero" aria-hidden="true">🎄</div>
-    <div class="body">
-      <p class="eyebrow">You're invited</p>
-      <h1>Christmas at Nathalie's</h1>
-
-      <p class="lead">Christmas is coming and we need to celebrate it somehow 🎅🎄.</p>
-      <p class="lead">This time of the year is about caring for others, spending time together, having fun, and being happy and loved. 🥰</p>
-      <p class="lead">Nathalie wants to help celebrate this date in the best way possible. ⭐</p>
-      <p class="lead">Are you ready to have an unforgettable afternoon with a Christmas atmosphere? 🎄</p>
-      <p class="lead">Are you ready to eat a delicious lunch 😋, to play memorable board games 🎲, to have fun with interactive games on Nintendo Wii 🎮 and to laugh with a Christmas game 🎁?</p>
-      <p class="lead">Yes? So come to Nathalie’s house on <strong>December 19 at 13:00</strong>. Join us, for a wonderful Christmas afternoon, in the company of everyone. 🤗</p>
-
-      <button type="button" class="seal" id="break-seal" aria-label="Open the invitation">N</button>
-      <p class="hint">Break the seal</p>
-    </div>
-  </article>
-</div><div class="card-wrap">
-  <article class="invite-card">
-    <div class="hero" aria-hidden="true">🎄</div>
-    <div class="body">
-      <p class="eyebrow">You're invited</p>
-      <h1>Christmas at Nathalie's</h1>
-
-      <p class="lead">Christmas is coming and we need to celebrate it somehow 🎅🎄.</p>
-      <p class="lead">This time of the year is about caring for others, spending time together, having fun, and being happy and loved. 🥰</p>
-      <p class="lead">Nathalie wants to help celebrate this date in the best way possible. ⭐</p>
-      <p class="lead">Are you ready to have an unforgettable afternoon with a Christmas atmosphere? 🎄</p>
-      <p class="lead">Are you ready to eat a delicious lunch 😋, to play memorable board games 🎲, to have fun with interactive games on Nintendo Wii 🎮 and to laugh with a Christmas game 🎁?</p>
-      <p class="lead">Yes? So come to Nathalie’s house on <strong>December 19 at 13:00</strong>. Join us, for a wonderful Christmas afternoon, in the company of everyone. 🤗</p>
-
-      <button type="button" class="seal" id="break-seal" aria-label="Open the invitation">N</button>
-      <p class="hint">Break the seal</p>
-    </div>
-  </article>
-</div><div class="card-wrap">
-  <article class="invite-card">
-    <div class="hero" aria-hidden="true">🎄</div>
-    <div class="body">
-      <p class="eyebrow">You're invited</p>
-      <h1>Christmas at Nathalie's</h1>
-
-      <p class="lead">Christmas is coming and we need to celebrate it somehow 🎅🎄.</p>
-      <p class="lead">This time of the year is about caring for others, spending time together, having fun, and being happy and loved. 🥰</p>
-      <p class="lead">Nathalie wants to help celebrate this date in the best way possible. ⭐</p>
-      <p class="lead">Are you ready to have an unforgettable afternoon with a Christmas atmosphere? 🎄</p>
-      <p class="lead">Are you ready to eat a delicious lunch 😋, to play memorable board games 🎲, to have fun with interactive games on Nintendo Wii 🎮 and to laugh with a Christmas game 🎁?</p>
-      <p class="lead">Yes? So come to Nathalie’s house on <strong>December 19 at 13:00</strong>. Join us, for a wonderful Christmas afternoon, in the company of everyone. 🤗</p>
-
-      <button type="button" class="seal" id="break-seal" aria-label="Open the invitation">N</button>
-      <p class="hint">Break the seal</p>
-    </div>
-  </article>
-</div><div class="card-wrap">
-  <article class="invite-card">
-    <div class="hero" aria-hidden="true">🎄</div>
-    <div class="body">
-      <p class="eyebrow">You're invited</p>
-      <h1>Christmas at Nathalie's</h1>
-
-      <p class="lead">Christmas is coming and we need to celebrate it somehow 🎅🎄.</p>
-      <p class="lead">This time of the year is about caring for others, spending time together, having fun, and being happy and loved. 🥰</p>
-      <p class="lead">Nathalie wants to help celebrate this date in the best way possible. ⭐</p>
-      <p class="lead">Are you ready to have an unforgettable afternoon with a Christmas atmosphere? 🎄</p>
-      <p class="lead">Are you ready to eat a delicious lunch 😋, to play memorable board games 🎲, to have fun with interactive games on Nintendo Wii 🎮 and to laugh with a Christmas game 🎁?</p>
-      <p class="lead">Yes? So come to Nathalie’s house on <strong>December 19 at 13:00</strong>. Join us, for a wonderful Christmas afternoon, in the company of everyone. 🤗</p>
-
-      <button type="button" class="seal" id="break-seal" aria-label="Open the invitation">N</button>
-      <p class="hint">Break the seal</p>
-    </div>
-  </article>
-</div><div class="card-wrap">
-  <article class="invite-card">
-    <div class="hero" aria-hidden="true">🎄</div>
-    <div class="body">
-      <p class="eyebrow">You're invited</p>
-      <h1>Christmas at Nathalie's</h1>
-
-      <p class="lead">Christmas is coming and we need to celebrate it somehow 🎅🎄.</p>
-      <p class="lead">This time of the year is about caring for others, spending time together, having fun, and being happy and loved. 🥰</p>
-      <p class="lead">Nathalie wants to help celebrate this date in the best way possible. ⭐</p>
-      <p class="lead">Are you ready to have an unforgettable afternoon with a Christmas atmosphere? 🎄</p>
-      <p class="lead">Are you ready to eat a delicious lunch 😋, to play memorable board games 🎲, to have fun with interactive games on Nintendo Wii 🎮 and to laugh with a Christmas game 🎁?</p>
-      <p class="lead">Yes? So come to Nathalie’s house on <strong>December 19 at 13:00</strong>. Join us, for a wonderful Christmas afternoon, in the company of everyone. 🤗</p>
-
-      <button type="button" class="seal" id="break-seal" aria-label="Open the invitation">N</button>
-      <p class="hint">Break the seal</p>
-    </div>
-  </article>
-</div><div class="card-wrap">
-  <article class="invite-card">
-    <div class="hero" aria-hidden="true">🎄</div>
-    <div class="body">
-      <p class="eyebrow">You're invited</p>
-      <h1>Christmas at Nathalie's</h1>
-
-      <p class="lead">Christmas is coming and we need to celebrate it somehow 🎅🎄.</p>
-      <p class="lead">This time of the year is about caring for others, spending time together, having fun, and being happy and loved. 🥰</p>
-      <p class="lead">Nathalie wants to help celebrate this date in the best way possible. ⭐</p>
-      <p class="lead">Are you ready to have an unforgettable afternoon with a Christmas atmosphere? 🎄</p>
-      <p class="lead">Are you ready to eat a delicious lunch 😋, to play memorable board games 🎲, to have fun with interactive games on Nintendo Wii 🎮 and to laugh with a Christmas game 🎁?</p>
-      <p class="lead">Yes? So come to Nathalie’s house on <strong>December 19 at 13:00</strong>. Join us, for a wonderful Christmas afternoon, in the company of everyone. 🤗</p>
-
-      <button type="button" class="seal" id="break-seal" aria-label="Open the invitation">N</button>
-      <p class="hint">Break the seal</p>
-    </div>
-  </article>
-</div><div class="card-wrap">
-  <article class="invite-card">
-    <div class="hero" aria-hidden="true">🎄</div>
-    <div class="body">
-      <p class="eyebrow">You're invited</p>
-      <h1>Christmas at Nathalie's</h1>
-
-      <p class="lead">Christmas is coming and we need to celebrate it somehow 🎅🎄.</p>
-      <p class="lead">This time of the year is about caring for others, spending time together, having fun, and being happy and loved. 🥰</p>
-      <p class="lead">Nathalie wants to help celebrate this date in the best way possible. ⭐</p>
-      <p class="lead">Are you ready to have an unforgettable afternoon with a Christmas atmosphere? 🎄</p>
-      <p class="lead">Are you ready to eat a delicious lunch 😋, to play memorable board games 🎲, to have fun with interactive games on Nintendo Wii 🎮 and to laugh with a Christmas game 🎁?</p>
-      <p class="lead">Yes? So come to Nathalie’s house on <strong>December 19 at 13:00</strong>. Join us, for a wonderful Christmas afternoon, in the company of everyone. 🤗</p>
-
-      <button type="button" class="seal" id="break-seal" aria-label="Open the invitation">N</button>
-      <p class="hint">Break the seal</p>
-    </div>
-  </article>
-</div><div class="card-wrap">
-  <article class="invite-card">
-    <div class="hero" aria-hidden="true">🎄</div>
-    <div class="body">
-      <p class="eyebrow">You're invited</p>
-      <h1>Christmas at Nathalie's</h1>
-
-      <p class="lead">Christmas is coming and we need to celebrate it somehow 🎅🎄.</p>
-      <p class="lead">This time of the year is about caring for others, spending time together, having fun, and being happy and loved. 🥰</p>
-      <p class="lead">Nathalie wants to help celebrate this date in the best way possible. ⭐</p>
-      <p class="lead">Are you ready to have an unforgettable afternoon with a Christmas atmosphere? 🎄</p>
-      <p class="lead">Are you ready to eat a delicious lunch 😋, to play memorable board games 🎲, to have fun with interactive games on Nintendo Wii 🎮 and to laugh with a Christmas game 🎁?</p>
-      <p class="lead">Yes? So come to Nathalie’s house on <strong>December 19 at 13:00</strong>. Join us, for a wonderful Christmas afternoon, in the company of everyone. 🤗</p>
-
-      <button type="button" class="seal" id="break-seal" aria-label="Open the invitation">N</button>
-      <p class="hint">Break the seal</p>
-    </div>
-  </article>
-</div><div class="card-wrap">
-  <article class="invite-card">
-    <div class="hero" aria-hidden="true">🎄</div>
-    <div class="body">
-      <p class="eyebrow">You're invited</p>
-      <h1>Christmas at Nathalie's</h1>
-
-      <p class="lead">Christmas is coming and we need to celebrate it somehow 🎅🎄.</p>
-      <p class="lead">This time of the year is about caring for others, spending time together, having fun, and being happy and loved. 🥰</p>
-      <p class="lead">Nathalie wants to help celebrate this date in the best way possible. ⭐</p>
-      <p class="lead">Are you ready to have an unforgettable afternoon with a Christmas atmosphere? 🎄</p>
-      <p class="lead">Are you ready to eat a delicious lunch 😋, to play memorable board games 🎲, to have fun with interactive games on Nintendo Wii 🎮 and to laugh with a Christmas game 🎁?</p>
-      <p class="lead">Yes? So come to Nathalie’s house on <strong>December 19 at 13:00</strong>. Join us, for a wonderful Christmas afternoon, in the company of everyone. 🤗</p>
-
-      <button type="button" class="seal" id="break-seal" aria-label="Open the invitation">N</button>
-      <p class="hint">Break the seal</p>
-    </div>
-  </article>
-</div><div class="card-wrap">
-  <article class="invite-card">
-    <div class="hero" aria-hidden="true">🎄</div>
-    <div class="body">
-      <p class="eyebrow">You're invited</p>
-      <h1>Christmas at Nathalie's</h1>
-
-      <p class="lead">Christmas is coming and we need to celebrate it somehow 🎅🎄.</p>
-      <p class="lead">This time of the year is about caring for others, spending time together, having fun, and being happy and loved. 🥰</p>
-      <p class="lead">Nathalie wants to help celebrate this date in the best way possible. ⭐</p>
-      <p class="lead">Are you ready to have an unforgettable afternoon with a Christmas atmosphere? 🎄</p>
-      <p class="lead">Are you ready to eat a delicious lunch 😋, to play memorable board games 🎲, to have fun with interactive games on Nintendo Wii 🎮 and to laugh with a Christmas game 🎁?</p>
-      <p class="lead">Yes? So come to Nathalie’s house on <strong>December 19 at 13:00</strong>. Join us, for a wonderful Christmas afternoon, in the company of everyone. 🤗</p>
-
-      <button type="button" class="seal" id="break-seal" aria-label="Open the invitation">N</button>
-      <p class="hint">Break the seal</p>
-    </div>
-  </article>
-</div><div class="card-wrap">
-  <article class="invite-card">
-    <div class="hero" aria-hidden="true">🎄</div>
-    <div class="body">
-      <p class="eyebrow">You're invited</p>
-      <h1>Christmas at Nathalie's</h1>
-
-      <p class="lead">Christmas is coming and we need to celebrate it somehow 🎅🎄.</p>
-      <p class="lead">This time of the year is about caring for others, spending time together, having fun, and being happy and loved. 🥰</p>
-      <p class="lead">Nathalie wants to help celebrate this date in the best way possible. ⭐</p>
-      <p class="lead">Are you ready to have an unforgettable afternoon with a Christmas atmosphere? 🎄</p>
-      <p class="lead">Are you ready to eat a delicious lunch 😋, to play memorable board games 🎲, to have fun with interactive games on Nintendo Wii 🎮 and to laugh with a Christmas game 🎁?</p>
-      <p class="lead">Yes? So come to Nathalie’s house on <strong>December 19 at 13:00</strong>. Join us, for a wonderful Christmas afternoon, in the company of everyone. 🤗</p>
-
-      <button type="button" class="seal" id="break-seal" aria-label="Open the invitation">N</button>
-      <p class="hint">Break the seal</p>
-    </div>
-  </article>
-</div><div class="card-wrap">
-  <article class="invite-card">
-    <div class="hero" aria-hidden="true">🎄</div>
-    <div class="body">
-      <p class="eyebrow">You're invited</p>
-      <h1>Christmas at Nathalie's</h1>
-
-      <p class="lead">Christmas is coming and we need to celebrate it somehow 🎅🎄.</p>
-      <p class="lead">This time of the year is about caring for others, spending time together, having fun, and being happy and loved. 🥰</p>
-      <p class="lead">Nathalie wants to help celebrate this date in the best way possible. ⭐</p>
-      <p class="lead">Are you ready to have an unforgettable afternoon with a Christmas atmosphere? 🎄</p>
-      <p class="lead">Are you ready to eat a delicious lunch 😋, to play memorable board games 🎲, to have fun with interactive games on Nintendo Wii 🎮 and to laugh with a Christmas game 🎁?</p>
-      <p class="lead">Yes? So come to Nathalie’s house on <strong>December 19 at 13:00</strong>. Join us, for a wonderful Christmas afternoon, in the company of everyone. 🤗</p>
-
-      <button type="button" class="seal" id="break-seal" aria-label="Open the invitation">N</button>
-      <p class="hint">Break the seal</p>
-    </div>
-  </article>
-</div><div class="card-wrap">
-  <article class="invite-card">
-    <div class="hero" aria-hidden="true">🎄</div>
-    <div class="body">
-      <p class="eyebrow">You're invited</p>
-      <h1>Christmas at Nathalie's</h1>
-
-      <p class="lead">Christmas is coming and we need to celebrate it somehow 🎅🎄.</p>
-      <p class="lead">This time of the year is about caring for others, spending time together, having fun, and being happy and loved. 🥰</p>
-      <p class="lead">Nathalie wants to help celebrate this date in the best way possible. ⭐</p>
-      <p class="lead">Are you ready to have an unforgettable afternoon with a Christmas atmosphere? 🎄</p>
-      <p class="lead">Are you ready to eat a delicious lunch 😋, to play memorable board games 🎲, to have fun with interactive games on Nintendo Wii 🎮 and to laugh with a Christmas game 🎁?</p>
-      <p class="lead">Yes? So come to Nathalie’s house on <strong>December 19 at 13:00</strong>. Join us, for a wonderful Christmas afternoon, in the company of everyone. 🤗</p>
-
-      <button type="button" class="seal" id="break-seal" aria-label="Open the invitation">N</button>
-      <p class="hint">Break the seal</p>
-    </div>
-  </article>
-</div><div class="card-wrap">
-  <article class="invite-card">
-    <div class="hero" aria-hidden="true">🎄</div>
-    <div class="body">
-      <p class="eyebrow">You're invited</p>
-      <h1>Christmas at Nathalie's</h1>
-
-      <p class="lead">Christmas is coming and we need to celebrate it somehow 🎅🎄.</p>
-      <p class="lead">This time of the year is about caring for others, spending time together, having fun, and being happy and loved. 🥰</p>
-      <p class="lead">Nathalie wants to help celebrate this date in the best way possible. ⭐</p>
-      <p class="lead">Are you ready to have an unforgettable afternoon with a Christmas atmosphere? 🎄</p>
-      <p class="lead">Are you ready to eat a delicious lunch 😋, to play memorable board games 🎲, to have fun with interactive games on Nintendo Wii 🎮 and to laugh with a Christmas game 🎁?</p>
-      <p class="lead">Yes? So come to Nathalie’s house on <strong>December 19 at 13:00</strong>. Join us, for a wonderful Christmas afternoon, in the company of everyone. 🤗</p>
-
-      <button type="button" class="seal" id="break-seal" aria-label="Open the invitation">N</button>
-      <p class="hint">Break the seal</p>
-    </div>
-  </article>
-</div><div class="card-wrap">
-  <article class="invite-card">
-    <div class="hero" aria-hidden="true">🎄</div>
-    <div class="body">
-      <p class="eyebrow">You're invited</p>
-      <h1>Christmas at Nathalie's</h1>
-
-      <p class="lead">Christmas is coming and we need to celebrate it somehow 🎅🎄.</p>
-      <p class="lead">This time of the year is about caring for others, spending time together, having fun, and being happy and loved. 🥰</p>
-      <p class="lead">Nathalie wants to help celebrate this date in the best way possible. ⭐</p>
-      <p class="lead">Are you ready to have an unforgettable afternoon with a Christmas atmosphere? 🎄</p>
-      <p class="lead">Are you ready to eat a delicious lunch 😋, to play memorable board games 🎲, to have fun with interactive games on Nintendo Wii 🎮 and to laugh with a Christmas game 🎁?</p>
-      <p class="lead">Yes? So come to Nathalie’s house on <strong>December 19 at 13:00</strong>. Join us, for a wonderful Christmas afternoon, in the company of everyone. 🤗</p>
-
-      <button type="button" class="seal" id="break-seal" aria-label="Open the invitation">N</button>
-      <p class="hint">Break the seal</p>
-    </div>
-  </article>
-</div><div class="card-wrap">
-  <article class="invite-card">
-    <div class="hero" aria-hidden="true">🎄</div>
-    <div class="body">
-      <p class="eyebrow">You're invited</p>
-      <h1>Christmas at Nathalie's</h1>
-
-      <p class="lead">Christmas is coming and we need to celebrate it somehow 🎅🎄.</p>
-      <p class="lead">This time of the year is about caring for others, spending time together, having fun, and being happy and loved. 🥰</p>
-      <p class="lead">Nathalie wants to help celebrate this date in the best way possible. ⭐</p>
-      <p class="lead">Are you ready to have an unforgettable afternoon with a Christmas atmosphere? 🎄</p>
-      <p class="lead">Are you ready to eat a delicious lunch 😋, to play memorable board games 🎲, to have fun with interactive games on Nintendo Wii 🎮 and to laugh with a Christmas game 🎁?</p>
-      <p class="lead">Yes? So come to Nathalie’s house on <strong>December 19 at 13:00</strong>. Join us, for a wonderful Christmas afternoon, in the company of everyone. 🤗</p>
-
-      <button type="button" class="seal" id="break-seal" aria-label="Open the invitation">N</button>
-      <p class="hint">Break the seal</p>
-    </div>
-  </article>
-</div><div class="card-wrap">
-  <article class="invite-card">
-    <div class="hero" aria-hidden="true">🎄</div>
-    <div class="body">
-      <p class="eyebrow">You're invited</p>
-      <h1>Christmas at Nathalie's</h1>
-
-      <p class="lead">Christmas is coming and we need to celebrate it somehow 🎅🎄.</p>
-      <p class="lead">This time of the year is about caring for others, spending time together, having fun, and being happy and loved. 🥰</p>
-      <p class="lead">Nathalie wants to help celebrate this date in the best way possible. ⭐</p>
-      <p class="lead">Are you ready to have an unforgettable afternoon with a Christmas atmosphere? 🎄</p>
-      <p class="lead">Are you ready to eat a delicious lunch 😋, to play memorable board games 🎲, to have fun with interactive games on Nintendo Wii 🎮 and to laugh with a Christmas game 🎁?</p>
-      <p class="lead">Yes? So come to Nathalie’s house on <strong>December 19 at 13:00</strong>. Join us, for a wonderful Christmas afternoon, in the company of everyone. 🤗</p>
-
-      <button type="button" class="seal" id="break-seal" aria-label="Open the invitation">N</button>
-      <p class="hint">Break the seal</p>
-    </div>
-  </article>
-</div><div class="card-wrap">
-  <article class="invite-card">
-    <div class="hero" aria-hidden="true">🎄</div>
-    <div class="body">
-      <p class="eyebrow">You're invited</p>
-      <h1>Christmas at Nathalie's</h1>
-
-      <p class="lead">Christmas is coming and we need to celebrate it somehow 🎅🎄.</p>
-      <p class="lead">This time of the year is about caring for others, spending time together, having fun, and being happy and loved. 🥰</p>
-      <p class="lead">Nathalie wants to help celebrate this date in the best way possible. ⭐</p>
-      <p class="lead">Are you ready to have an unforgettable afternoon with a Christmas atmosphere? 🎄</p>
-      <p class="lead">Are you ready to eat a delicious lunch 😋, to play memorable board games 🎲, to have fun with interactive games on Nintendo Wii 🎮 and to laugh with a Christmas game 🎁?</p>
-      <p class="lead">Yes? So come to Nathalie’s house on <strong>December 19 at 13:00</strong>. Join us, for a wonderful Christmas afternoon, in the company of everyone. 🤗</p>
-
-      <button type="button" class="seal" id="break-seal" aria-label="Open the invitation">N</button>
-      <p class="hint">Break the seal</p>
-    </div>
-  </article>
-</div><div class="card-wrap">
-  <article class="invite-card">
-    <div class="hero" aria-hidden="true">🎄</div>
-    <div class="body">
-      <p class="eyebrow">You're invited</p>
-      <h1>Christmas at Nathalie's</h1>
-
-      <p class="lead">Christmas is coming and we need to celebrate it somehow 🎅🎄.</p>
-      <p class="lead">This time of the year is about caring for others, spending time together, having fun, and being happy and loved. 🥰</p>
-      <p class="lead">Nathalie wants to help celebrate this date in the best way possible. ⭐</p>
-      <p class="lead">Are you ready to have an unforgettable afternoon with a Christmas atmosphere? 🎄</p>
-      <p class="lead">Are you ready to eat a delicious lunch 😋, to play memorable board games 🎲, to have fun with interactive games on Nintendo Wii 🎮 and to laugh with a Christmas game 🎁?</p>
-      <p class="lead">Yes? So come to Nathalie’s house on <strong>December 19 at 13:00</strong>. Join us, for a wonderful Christmas afternoon, in the company of everyone. 🤗</p>
-
-      <button type="button" class="seal" id="break-seal" aria-label="Open the invitation">N</button>
-      <p class="hint">Break the seal</p>
-    </div>
-  </article>
-</div><div class="card-wrap">
-  <article class="invite-card">
-    <div class="hero" aria-hidden="true">🎄</div>
-    <div class="body">
-      <p class="eyebrow">You're invited</p>
-      <h1>Christmas at Nathalie's</h1>
-
-      <p class="lead">Christmas is coming and we need to celebrate it somehow 🎅🎄.</p>
-      <p class="lead">This time of the year is about caring for others, spending time together, having fun, and being happy and loved. 🥰</p>
-      <p class="lead">Nathalie wants to help celebrate this date in the best way possible. ⭐</p>
-      <p class="lead">Are you ready to have an unforgettable afternoon with a Christmas atmosphere? 🎄</p>
-      <p class="lead">Are you ready to eat a delicious lunch 😋, to play memorable board games 🎲, to have fun with interactive games on Nintendo Wii 🎮 and to laugh with a Christmas game 🎁?</p>
-      <p class="lead">Yes? So come to Nathalie’s house on <strong>December 19 at 13:00</strong>. Join us, for a wonderful Christmas afternoon, in the company of everyone. 🤗</p>
-
-      <button type="button" class="seal" id="break-seal" aria-label="Open the invitation">N</button>
-      <p class="hint">Break the seal</p>
-    </div>
-  </article>
-</div><div class="card-wrap">
-  <article class="invite-card">
-    <div class="hero" aria-hidden="true">🎄</div>
-    <div class="body">
-      <p class="eyebrow">You're invited</p>
-      <h1>Christmas at Nathalie's</h1>
-
-      <p class="lead">Christmas is coming and we need to celebrate it somehow 🎅🎄.</p>
-      <p class="lead">This time of the year is about caring for others, spending time together, having fun, and being happy and loved. 🥰</p>
-      <p class="lead">Nathalie wants to help celebrate this date in the best way possible. ⭐</p>
-      <p class="lead">Are you ready to have an unforgettable afternoon with a Christmas atmosphere? 🎄</p>
-      <p class="lead">Are you ready to eat a delicious lunch 😋, to play memorable board games 🎲, to have fun with interactive games on Nintendo Wii 🎮 and to laugh with a Christmas game 🎁?</p>
-      <p class="lead">Yes? So come to Nathalie’s house on <strong>December 19 at 13:00</strong>. Join us, for a wonderful Christmas afternoon, in the company of everyone. 🤗</p>
-
-      <button type="button" class="seal" id="break-seal" aria-label="Open the invitation">N</button>
-      <p class="hint">Break the seal</p>
-    </div>
-  </article>
-</div><div class="card-wrap">
-  <article class="invite-card">
-    <div class="hero" aria-hidden="true">🎄</div>
-    <div class="body">
-      <p class="eyebrow">You're invited</p>
-      <h1>Christmas at Nathalie's</h1>
-
-      <p class="lead">Christmas is coming and we need to celebrate it somehow 🎅🎄.</p>
-      <p class="lead">This time of the year is about caring for others, spending time together, having fun, and being happy and loved. 🥰</p>
-      <p class="lead">Nathalie wants to help celebrate this date in the best way possible. ⭐</p>
-      <p class="lead">Are you ready to have an unforgettable afternoon with a Christmas atmosphere? 🎄</p>
-      <p class="lead">Are you ready to eat a delicious lunch 😋, to play memorable board games 🎲, to have fun with interactive games on Nintendo Wii 🎮 and to laugh with a Christmas game 🎁?</p>
-      <p class="lead">Yes? So come to Nathalie’s house on <strong>December 19 at 13:00</strong>. Join us, for a wonderful Christmas afternoon, in the company of everyone. 🤗</p>
-
-      <button type="button" class="seal" id="break-seal" aria-label="Open the invitation">N</button>
-      <p class="hint">Break the seal</p>
-    </div>
-  </article>
-</div><div class="card-wrap">
-  <article class="invite-card">
-    <div class="hero" aria-hidden="true">🎄</div>
-    <div class="body">
-      <p class="eyebrow">You're invited</p>
-      <h1>Christmas at Nathalie's</h1>
-
-      <p class="lead">Christmas is coming and we need to celebrate it somehow 🎅🎄.</p>
-      <p class="lead">This time of the year is about caring for others, spending time together, having fun, and being happy and loved. 🥰</p>
-      <p class="lead">Nathalie wants to help celebrate this date in the best way possible. ⭐</p>
-      <p class="lead">Are you ready to have an unforgettable afternoon with a Christmas atmosphere? 🎄</p>
-      <p class="lead">Are you ready to eat a delicious lunch 😋, to play memorable board games 🎲, to have fun with interactive games on Nintendo Wii 🎮 and to laugh with a Christmas game 🎁?</p>
-      <p class="lead">Yes? So come to Nathalie’s house on <strong>December 19 at 13:00</strong>. Join us, for a wonderful Christmas afternoon, in the company of everyone. 🤗</p>
-
-      <button type="button" class="seal" id="break-seal" aria-label="Open the invitation">N</button>
-      <p class="hint">Break the seal</p>
-    </div>
-  </article>
-</div><div class="card-wrap">
-  <article class="invite-card">
-    <div class="hero" aria-hidden="true">🎄</div>
-    <div class="body">
-      <p class="eyebrow">You're invited</p>
-      <h1>Christmas at Nathalie's</h1>
-
-      <p class="lead">Christmas is coming and we need to celebrate it somehow 🎅🎄.</p>
-      <p class="lead">This time of the year is about caring for others, spending time together, having fun, and being happy and loved. 🥰</p>
-      <p class="lead">Nathalie wants to help celebrate this date in the best way possible. ⭐</p>
-      <p class="lead">Are you ready to have an unforgettable afternoon with a Christmas atmosphere? 🎄</p>
-      <p class="lead">Are you ready to eat a delicious lunch 😋, to play memorable board games 🎲, to have fun with interactive games on Nintendo Wii 🎮 and to laugh with a Christmas game 🎁?</p>
-      <p class="lead">Yes? So come to Nathalie’s house on <strong>December 19 at 13:00</strong>. Join us, for a wonderful Christmas afternoon, in the company of everyone. 🤗</p>
-
-      <button type="button" class="seal" id="break-seal" aria-label="Open the invitation">N</button>
-      <p class="hint">Break the seal</p>
-    </div>
-  </article>
-</div><div class="card-wrap">
-  <article class="invite-card">
-    <div class="hero" aria-hidden="true">🎄</div>
-    <div class="body">
-      <p class="eyebrow">You're invited</p>
-      <h1>Christmas at Nathalie's</h1>
-
-      <p class="lead">Christmas is coming and we need to celebrate it somehow 🎅🎄.</p>
-      <p class="lead">This time of the year is about caring for others, spending time together, having fun, and being happy and loved. 🥰</p>
-      <p class="lead">Nathalie wants to help celebrate this date in the best way possible. ⭐</p>
-      <p class="lead">Are you ready to have an unforgettable afternoon with a Christmas atmosphere? 🎄</p>
-      <p class="lead">Are you ready to eat a delicious lunch 😋, to play memorable board games 🎲, to have fun with interactive games on Nintendo Wii 🎮 and to laugh with a Christmas game 🎁?</p>
-      <p class="lead">Yes? So come to Nathalie’s house on <strong>December 19 at 13:00</strong>. Join us, for a wonderful Christmas afternoon, in the company of everyone. 🤗</p>
-
-      <button type="button" class="seal" id="break-seal" aria-label="Open the invitation">N</button>
-      <p class="hint">Break the seal</p>
-    </div>
-  </article>
-</div><div class="card-wrap">
-  <article class="invite-card">
-    <div class="hero" aria-hidden="true">🎄</div>
-    <div class="body">
-      <p class="eyebrow">You're invited</p>
-      <h1>Christmas at Nathalie's</h1>
-
-      <p class="lead">Christmas is coming and we need to celebrate it somehow 🎅🎄.</p>
-      <p class="lead">This time of the year is about caring for others, spending time together, having fun, and being happy and loved. 🥰</p>
-      <p class="lead">Nathalie wants to help celebrate this date in the best way possible. ⭐</p>
-      <p class="lead">Are you ready to have an unforgettable afternoon with a Christmas atmosphere? 🎄</p>
-      <p class="lead">Are you ready to eat a delicious lunch 😋, to play memorable board games 🎲, to have fun with interactive games on Nintendo Wii 🎮 and to laugh with a Christmas game 🎁?</p>
-      <p class="lead">Yes? So come to Nathalie’s house on <strong>December 19 at 13:00</strong>. Join us, for a wonderful Christmas afternoon, in the company of everyone. 🤗</p>
-
-      <button type="button" class="seal" id="break-seal" aria-label="Open the invitation">N</button>
-      <p class="hint">Break the seal</p>
-    </div>
-  </article>
-</div><div class="card-wrap">
-  <article class="invite-card">
-    <div class="hero" aria-hidden="true">🎄</div>
-    <div class="body">
-      <p class="eyebrow">You're invited</p>
-      <h1>Christmas at Nathalie's</h1>
-
-      <p class="lead">Christmas is coming and we need to celebrate it somehow 🎅🎄.</p>
-      <p class="lead">This time of the year is about caring for others, spending time together, having fun, and being happy and loved. 🥰</p>
-      <p class="lead">Nathalie wants to help celebrate this date in the best way possible. ⭐</p>
-      <p class="lead">Are you ready to have an unforgettable afternoon with a Christmas atmosphere? 🎄</p>
-      <p class="lead">Are you ready to eat a delicious lunch 😋, to play memorable board games 🎲, to have fun with interactive games on Nintendo Wii 🎮 and to laugh with a Christmas game 🎁?</p>
-      <p class="lead">Yes? So come to Nathalie’s house on <strong>December 19 at 13:00</strong>. Join us, for a wonderful Christmas afternoon, in the company of everyone. 🤗</p>
-
-      <button type="button" class="seal" id="break-seal" aria-label="Open the invitation">N</button>
-      <p class="hint">Break the seal</p>
-    </div>
-  </article>
-</div><div class="card-wrap">
-  <article class="invite-card">
-    <div class="hero" aria-hidden="true">🎄</div>
-    <div class="body">
-      <p class="eyebrow">You're invited</p>
-      <h1>Christmas at Nathalie's</h1>
-
-      <p class="lead">Christmas is coming and we need to celebrate it somehow 🎅🎄.</p>
-      <p class="lead">This time of the year is about caring for others, spending time together, having fun, and being happy and loved. 🥰</p>
-      <p class="lead">Nathalie wants to help celebrate this date in the best way possible. ⭐</p>
-      <p class="lead">Are you ready to have an unforgettable afternoon with a Christmas atmosphere? 🎄</p>
-      <p class="lead">Are you ready to eat a delicious lunch 😋, to play memorable board games 🎲, to have fun with interactive games on Nintendo Wii 🎮 and to laugh with a Christmas game 🎁?</p>
-      <p class="lead">Yes? So come to Nathalie’s house on <strong>December 19 at 13:00</strong>. Join us, for a wonderful Christmas afternoon, in the company of everyone. 🤗</p>
-
-      <button type="button" class="seal" id="break-seal" aria-label="Open the invitation">N</button>
-      <p class="hint">Break the seal</p>
-    </div>
-  </article>
-</div><div class="card-wrap">
-  <article class="invite-card">
-    <div class="hero" aria-hidden="true">🎄</div>
-    <div class="body">
-      <p class="eyebrow">You're invited</p>
-      <h1>Christmas at Nathalie's</h1>
-
-      <p class="lead">Christmas is coming and we need to celebrate it somehow 🎅🎄.</p>
-      <p class="lead">This time of the year is about caring for others, spending time together, having fun, and being happy and loved. 🥰</p>
-      <p class="lead">Nathalie wants to help celebrate this date in the best way possible. ⭐</p>
-      <p class="lead">Are you ready to have an unforgettable afternoon with a Christmas atmosphere? 🎄</p>
-      <p class="lead">Are you ready to eat a delicious lunch 😋, to play memorable board games 🎲, to have fun with interactive games on Nintendo Wii 🎮 and to laugh with a Christmas game 🎁?</p>
-      <p class="lead">Yes? So come to Nathalie’s house on <strong>December 19 at 13:00</strong>. Join us, for a wonderful Christmas afternoon, in the company of everyone. 🤗</p>
-
-      <button type="button" class="seal" id="break-seal" aria-label="Open the invitation">N</button>
-      <p class="hint">Break the seal</p>
-    </div>
-  </article>
-</div><div class="card-wrap">
-  <article class="invite-card">
-    <div class="hero" aria-hidden="true">🎄</div>
-    <div class="body">
-      <p class="eyebrow">You're invited</p>
-      <h1>Christmas at Nathalie's</h1>
-
-      <p class="lead">Christmas is coming and we need to celebrate it somehow 🎅🎄.</p>
-      <p class="lead">This time of the year is about caring for others, spending time together, having fun, and being happy and loved. 🥰</p>
-      <p class="lead">Nathalie wants to help celebrate this date in the best way possible. ⭐</p>
-      <p class="lead">Are you ready to have an unforgettable afternoon with a Christmas atmosphere? 🎄</p>
-      <p class="lead">Are you ready to eat a delicious lunch 😋, to play memorable board games 🎲, to have fun with interactive games on Nintendo Wii 🎮 and to laugh with a Christmas game 🎁?</p>
-      <p class="lead">Yes? So come to Nathalie’s house on <strong>December 19 at 13:00</strong>. Join us, for a wonderful Christmas afternoon, in the company of everyone. 🤗</p>
-
-      <button type="button" class="seal" id="break-seal" aria-label="Open the invitation">N</button>
-      <p class="hint">Break the seal</p>
-    </div>
-  </article>
-<div class="card-wrap">
-  <article class="invite-card">
-    <div class="hero" aria-hidden="true">🎄</div>
-    <div class="body">
-      <p class="eyebrow">You're invited</p>
-      <h1>Christmas at Nathalie's</h1>
-
-      <p class="lead">Christmas is coming and we need to celebrate it somehow 🎅🎄.</p>
-      <p class="lead">This time of the year is about caring for others, spending time together, having fun, and being happy and loved. 🥰</p>
-      <p class="lead">Nathalie wants to help celebrate this date in the best way possible. ⭐</p>
-      <p class="lead">Are you ready to have an unforgettable afternoon with a Christmas atmosphere? 🎄</p>
-      <p class="lead">Are you ready to eat a delicious lunch 😋, to play memorable board games 🎲, to have fun with interactive games on Nintendo Wii 🎮 and to laugh with a Christmas game 🎁?</p>
-      <p class="lead">Yes? So come to Nathalie’s house on <strong>December 19 at 13:00</strong>. Join us, for a wonderful Christmas afternoon, in the company of everyone. 🤗</p>
-
-      <button type="button" class="seal" id="break-seal" aria-label="Open the invitation">N</button>
-      <p class="hint">Break the seal</p>
-    </div>
-  </article>
-</div>
           <button type="button" class="seal" id="break-seal" aria-label="Open the invitation">N</button>
           <p class="hint">Break the seal</p>
         </div>
