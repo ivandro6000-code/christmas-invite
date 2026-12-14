@@ -107,6 +107,12 @@
       border-radius: 1.5rem;
       overflow: hidden;
       box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+      transition: transform 520ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 520ms ease;
+      transform-origin: center;
+    }
+    .invite-card.seal-open {
+      transform: translateY(-14px) scale(1.06) rotate(-1.5deg);
+      opacity: 0;
     }
     .invite-card .hero {
       height: 5rem;
@@ -160,12 +166,46 @@
       align-items: center;
       justify-content: center;
       animation: pulse 2.8s ease-in-out infinite;
+      transition: transform 200ms ease;
+      position: relative;
+    }
+    .seal::after {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: 999px;
+      border: 2px solid var(--gold);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .seal.pop {
+      animation: seal-pop 480ms ease-out;
+    }
+    .seal.pop::after {
+      animation: seal-ring 480ms ease-out;
+    }
+    @keyframes seal-pop {
+      0%   { transform: scale(1); }
+      35%  { transform: scale(1.25) rotate(4deg); }
+      70%  { transform: scale(0.95); }
+      100% { transform: scale(1); }
+    }
+    @keyframes seal-ring {
+      0%   { opacity: 0.9; transform: scale(0.85); }
+      100% { opacity: 0; transform: scale(1.8); }
     }
     @keyframes pulse {
       0%, 100% { transform: scale(1); }
       50% { transform: scale(1.045); }
     }
     .hint { font-size: 0.75rem; color: var(--muted); margin: 0.4rem 0 0; }
+    .countdown {
+      font-size: 0.72rem;
+      color: var(--cranberry);
+      font-family: Georgia, serif;
+      letter-spacing: 0.06em;
+      margin: 0.55rem 0 0;
+    }
     header { background: var(--ink); color: var(--cream); position: relative; z-index: 1; }
     header .bar {
       max-width: 40rem;
@@ -414,14 +454,33 @@
       color: var(--cream);
     }
     .subfield .muted { color: #b9c3cf; }
+    .not-coming-note {
+      margin-top: 1.25rem;
+      padding: 1rem 1.1rem;
+      border: 1px solid rgba(227, 216, 200, 0.18);
+      border-radius: 1rem;
+      background: rgba(250, 246, 239, 0.06);
+      color: var(--cream);
+      font-family: Georgia, serif;
+      font-size: 0.95rem;
+      line-height: 1.4;
+    }
+    #page2.enter {
+      animation: page-in 450ms ease both;
+    }
+    @keyframes page-in {
+      0%   { opacity: 0; transform: translateY(12px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
     @media (max-width: 420px) {
       .dish-grid { grid-template-columns: 1fr; }
       .emoji-grid, .emoji-grid.three { grid-template-columns: repeat(2, 1fr); }
       .emoji-grid.two { grid-template-columns: 1fr 1fr; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .bulb, .seal { animation: none; }
+      .bulb, .seal, .seal.pop, .seal.pop::after, #page2.enter { animation: none !important; }
       #snow { display: none; }
+      .invite-card { transition: none; }
     }
   </style>
 </head>
@@ -440,7 +499,7 @@
       <span class="bulb cranberry"></span>
     </div>
     <div class="card-wrap">
-      <article class="invite-card">
+      <article class="invite-card" id="invite-card">
         <div class="hero" aria-hidden="true">🎄</div>
         <div class="body">
           <p class="eyebrow">You're invited</p>
@@ -455,6 +514,7 @@
 
           <button type="button" class="seal" id="break-seal" aria-label="Open the invitation">N</button>
           <p class="hint">Break the seal</p>
+          <p class="countdown" id="countdown"></p>
         </div>
       </article>
     </div>
@@ -498,6 +558,10 @@
         </div>
       </section>
 
+      <p class="not-coming-note hidden" id="not-coming-note">
+        No worries — you'll be missed. Just send your name and we'll know. 🎄
+      </p>
+
       <section class="block hidden" id="dates-block">
         <h2>Which dates can you attend?</h2>
         <p class="muted" style="margin:0.25rem 0 0;font-size:0.9rem">Pick at least 2 options.</p>
@@ -506,88 +570,90 @@
         <p class="warn" id="dates-warn"></p>
       </section>
 
-      <section class="block">
-        <h2>Going away for the holidays?</h2>
-        <p class="muted" style="margin:0.25rem 0 0;font-size:0.9rem">If yes, tell Nathalie when.</p>
-        <input type="text" id="holidays" maxlength="200" placeholder="e.g. away until the 27th" />
-      </section>
+      <div id="coming-sections">
+        <section class="block">
+          <h2>Going away for the holidays?</h2>
+          <p class="muted" style="margin:0.25rem 0 0;font-size:0.9rem">If yes, tell Nathalie when.</p>
+          <input type="text" id="holidays" maxlength="200" placeholder="e.g. away until the 27th" />
+        </section>
 
-      <section class="block">
-        <h2>What food do you want?</h2>
-        <p class="muted" style="margin:0.25rem 0 0;font-size:0.9rem">Choose pizza, lasagna, and/or sandwich. Everyone can select.</p>
-        <div class="dish-grid" id="dishes"></div>
-        <div id="kinds"></div>
-        <p class="summary" id="food-summary"></p>
-      </section>
+        <section class="block">
+          <h2>What food do you want?</h2>
+          <p class="muted" style="margin:0.25rem 0 0;font-size:0.9rem">Choose pizza, lasagna, and/or sandwich. Everyone can select.</p>
+          <div class="dish-grid" id="dishes"></div>
+          <div id="kinds"></div>
+          <p class="summary" id="food-summary"></p>
+        </section>
 
-      <section class="block">
-        <h2>What kind of chips do you like?</h2>
-        <p class="muted" style="margin:0.25rem 0 0;font-size:0.9rem">Choose 2.</p>
-        <p class="count" id="chip-count">0 of 2</p>
-        <ul class="emoji-grid three" id="chips"></ul>
-        <div id="chip-custom-wrap" class="subfield hidden">
-          <h3>Your custom flavour</h3>
-          <p class="muted" style="margin:0;font-size:0.85rem">Tell Nathalie which flavour you'd like.</p>
-          <input type="text" id="chip-custom" maxlength="120" placeholder="e.g. paprika, cheese & onion…" />
-        </div>
-        <p class="warn" id="chip-warn"></p>
-      </section>
+        <section class="block">
+          <h2>What kind of chips do you like?</h2>
+          <p class="muted" style="margin:0.25rem 0 0;font-size:0.9rem">Choose 2.</p>
+          <p class="count" id="chip-count">0 of 2</p>
+          <ul class="emoji-grid three" id="chips"></ul>
+          <div id="chip-custom-wrap" class="subfield hidden">
+            <h3>Your custom flavour</h3>
+            <p class="muted" style="margin:0;font-size:0.85rem">Tell Nathalie which flavour you'd like.</p>
+            <input type="text" id="chip-custom" maxlength="120" placeholder="e.g. paprika, cheese & onion…" />
+          </div>
+          <p class="warn" id="chip-warn"></p>
+        </section>
 
-      <section class="block">
-        <h2>What do you like to drink?</h2>
-        <p class="muted" style="margin:0.25rem 0 0;font-size:0.9rem">Choose 2.</p>
-        <p class="count" id="drink-count">0 of 2</p>
-        <ul class="emoji-grid three" id="drinks"></ul>
-        <div id="tea-wrap" class="subfield hidden">
-          <h3>Ice tea — which one?</h3>
-          <p class="muted" style="margin:0;font-size:0.85rem">Pick mango or lemon.</p>
-          <ul class="emoji-grid two" id="tea-kinds" style="margin-top:0.75rem"></ul>
-        </div>
-        <p class="warn" id="drink-warn"></p>
-      </section>
+        <section class="block">
+          <h2>What do you like to drink?</h2>
+          <p class="muted" style="margin:0.25rem 0 0;font-size:0.9rem">Choose 2.</p>
+          <p class="count" id="drink-count">0 of 2</p>
+          <ul class="emoji-grid three" id="drinks"></ul>
+          <div id="tea-wrap" class="subfield hidden">
+            <h3>Ice tea — which one?</h3>
+            <p class="muted" style="margin:0;font-size:0.85rem">Pick mango or lemon.</p>
+            <ul class="emoji-grid two" id="tea-kinds" style="margin-top:0.75rem"></ul>
+          </div>
+          <p class="warn" id="drink-warn"></p>
+        </section>
 
-      <section class="block">
-        <h2>What activity do you want?</h2>
-        <p class="muted" style="margin:0.25rem 0 0;font-size:0.9rem">Pick the afternoon vibe you prefer.</p>
-        <div class="choice-row">
-          <button type="button" class="choice" data-activity="games">🎲 Game afternoon</button>
-          <button type="button" class="choice" data-activity="movie">🎬 Movie afternoon</button>
-        </div>
-      </section>
+        <section class="block">
+          <h2>What activity do you want?</h2>
+          <p class="muted" style="margin:0.25rem 0 0;font-size:0.9rem">Pick the afternoon vibe you prefer.</p>
+          <div class="choice-row">
+            <button type="button" class="choice" data-activity="games">🎲 Game afternoon</button>
+            <button type="button" class="choice" data-activity="movie">🎬 Movie afternoon</button>
+          </div>
+        </section>
 
-      <section class="block">
-        <h2>Any short board games?</h2>
-        <p class="muted" style="margin:0.25rem 0 0;font-size:0.9rem">
-          Do you have any board games such as Mastermind, Connect4, Jenga, Who's Who, UNO, etc.?
-          The game should not take too long to play. Tell us what you have, if we need it we will let you know.
-          (No need to bring UNO.)
-        </p>
-        <textarea id="games" maxlength="500" placeholder="What you can bring"></textarea>
-      </section>
+        <section class="block">
+          <h2>Any short board games?</h2>
+          <p class="muted" style="margin:0.25rem 0 0;font-size:0.9rem">
+            Do you have any board games such as Mastermind, Connect4, Jenga, Who's Who, UNO, etc.?
+            The game should not take too long to play. Tell us what you have, if we need it we will let you know.
+            (No need to bring UNO.)
+          </p>
+          <textarea id="games" maxlength="500" placeholder="What you can bring"></textarea>
+        </section>
 
-      <section class="block">
-        <h2>Allergies or dietary needs</h2>
-        <input type="text" id="allergies" maxlength="200" placeholder="None, or tell Nathalie what to avoid" />
-      </section>
+        <section class="block">
+          <h2>Allergies or dietary needs</h2>
+          <input type="text" id="allergies" maxlength="200" placeholder="None, or tell Nathalie what to avoid" />
+        </section>
 
-      <section class="block">
-        <h2>Gift swap?</h2>
-        <p class="muted" style="margin:0.25rem 0 0;font-size:0.9rem">Optional. Budget 7–12€. Gifts go under the tree.</p>
-        <button type="button" class="info-link" id="gift-info-btn" aria-expanded="false" aria-controls="gift-info">
-          Click here to understand what it is
-        </button>
-        <div id="gift-info" class="info-panel hidden" role="region" aria-label="What is the gift swap">
-          <p><strong>How the gift swap works</strong></p>
-          <p>The budget is from <strong>7 to 12 euros</strong>. Pick something fun and simple.</p>
-          <p>All gifts will go <strong>under the tree</strong>. Nathalie will inform you if you need to bring one.</p>
-          <p>If you join, bring one wrapped gift. At the party, gifts are shared in a swap — you pick one (or steal one already opened).</p>
-          <p>It's completely optional. You can still come to lunch even if you skip the swap.</p>
-        </div>
-        <div class="choice-row">
-          <button type="button" class="choice" data-gift="yes">Yes, I'm in</button>
-          <button type="button" class="choice" data-gift="no">Not this time</button>
-        </div>
-      </section>
+        <section class="block">
+          <h2>Gift swap?</h2>
+          <p class="muted" style="margin:0.25rem 0 0;font-size:0.9rem">Optional. Budget 7–12€. Gifts go under the tree.</p>
+          <button type="button" class="info-link" id="gift-info-btn" aria-expanded="false" aria-controls="gift-info">
+            Click here to understand what it is
+          </button>
+          <div id="gift-info" class="info-panel hidden" role="region" aria-label="What is the gift swap">
+            <p><strong>How the gift swap works</strong></p>
+            <p>The budget is from <strong>7 to 12 euros</strong>. Pick something fun and simple.</p>
+            <p>All gifts will go <strong>under the tree</strong>. Nathalie will inform you if you need to bring one.</p>
+            <p>If you join, bring one wrapped gift. At the party, gifts are shared in a swap — you pick one (or steal one already opened).</p>
+            <p>It's completely optional. You can still come to lunch even if you skip the swap.</p>
+          </div>
+          <div class="choice-row">
+            <button type="button" class="choice" data-gift="yes">Yes, I'm in</button>
+            <button type="button" class="choice" data-gift="no">Not this time</button>
+          </div>
+        </section>
+      </div>
 
       <section class="block">
         <div class="actions">
@@ -660,6 +726,33 @@
     const SUBMIT_EMAIL = "nathalie.brisson.tdsb@gmail.com";
     // Free backend: https://formsubmit.co  (first submit sends a confirm link to that inbox)
 
+    // --- Party date for the countdown (Dec 19, 13:00 of the current year; rolls to next year if passed) ---
+    function partyDate() {
+      const now = new Date();
+      const year = now.getFullYear();
+      let d = new Date(year, 11, 19, 13, 0, 0);
+      if (now.getTime() > d.getTime()) {
+        d = new Date(year + 1, 11, 19, 13, 0, 0);
+      }
+      return d;
+    }
+    function renderCountdown() {
+      const el = document.getElementById("countdown");
+      if (!el) return;
+      const target = partyDate();
+      const now = new Date();
+      const ms = target.getTime() - now.getTime();
+      const days = Math.ceil(ms / (1000 * 60 * 60 * 24));
+      if (days > 1) {
+        el.textContent = "🎄 " + days + " days until the party";
+      } else if (days === 1) {
+        el.textContent = "🎄 Tomorrow! See you at 13:00";
+      } else {
+        el.textContent = "🎄 Today is the day — see you at 13:00";
+      }
+    }
+    renderCountdown();
+    setInterval(renderCountdown, 60 * 60 * 1000);
 
     // --- Falling snow ---
     (function snow() {
@@ -775,22 +868,28 @@
     }
 
     function noteText() {
-      return [
+      const coming = state.attending === "yes";
+      const lines = [
         "Christmas at Nathalie's — answers",
         "",
         "Name: " + (state.name.trim() || "—"),
         "Coming: " + (state.attending === "yes" ? "Yes" : state.attending === "no" ? "No" : "—"),
-        "Dates: " + (state.attending === "yes" ? (join(dateLabels()) || "—") : "—"),
-        "Holidays: " + (state.holidays.trim() || "—"),
-        "Food: " + (join(foodLabels()) || "—"),
-        "Lasagna spiciness: " + (spiceLabel() || "—"),
-        "Chips: " + (join(chipLabels()) || "—"),
-        "Drinks: " + (join(drinkLabels()) || "—"),
-        "Activity: " + (state.activity === "games" ? "Game afternoon" : state.activity === "movie" ? "Movie afternoon" : "—"),
-        "Board games: " + (state.games.trim() || "—"),
-        "Allergies: " + (state.allergies.trim() || "None"),
-        "Gift swap: " + (state.giftSwap === "yes" ? "Yes" : state.giftSwap === "no" ? "No" : "—"),
-      ].join("\n");
+      ];
+      if (coming) {
+        lines.push(
+          "Dates: " + (join(dateLabels()) || "—"),
+          "Holidays: " + (state.holidays.trim() || "—"),
+          "Food: " + (join(foodLabels()) || "—"),
+          "Lasagna spiciness: " + (spiceLabel() || "—"),
+          "Chips: " + (join(chipLabels()) || "—"),
+          "Drinks: " + (join(drinkLabels()) || "—"),
+          "Activity: " + (state.activity === "games" ? "Game afternoon" : state.activity === "movie" ? "Movie afternoon" : "—"),
+          "Board games: " + (state.games.trim() || "—"),
+          "Allergies: " + (state.allergies.trim() || "None"),
+          "Gift swap: " + (state.giftSwap === "yes" ? "Yes" : state.giftSwap === "no" ? "No" : "—")
+        );
+      }
+      return lines.join("\n");
     }
 
     function renderDishes() {
@@ -997,6 +1096,16 @@
       });
     }
 
+    function renderComingSections() {
+      const comingSections = document.getElementById("coming-sections");
+      const notComingNote = document.getElementById("not-coming-note");
+      const hide = state.attending === "no";
+      comingSections.classList.toggle("hidden", hide);
+      notComingNote.classList.toggle("hidden", !hide);
+      const datesBlock = document.getElementById("dates-block");
+      if (hide) datesBlock.classList.add("hidden");
+    }
+
     function renderChoices() {
       document.querySelectorAll("[data-attend]").forEach(btn => {
         btn.classList.toggle("on", state.attending === btn.getAttribute("data-attend"));
@@ -1022,11 +1131,14 @@
         : state.attending === "no"
           ? "We'll miss you" + (state.name.trim() ? ", " + state.name.trim() : "")
           : "Saved";
-      const tags = dateLabels().concat(foodLabels()).concat(chipLabels()).concat(drinkLabels());
-      if (spiceLabel()) tags.push("Spice " + spiceLabel());
-      if (state.activity === "games") tags.push("Game afternoon");
-      if (state.activity === "movie") tags.push("Movie afternoon");
-      if (state.giftSwap) tags.push("Gift swap " + (state.giftSwap === "yes" ? "yes" : "no"));
+      let tags = [];
+      if (coming) {
+        tags = dateLabels().concat(foodLabels()).concat(chipLabels()).concat(drinkLabels());
+        if (spiceLabel()) tags.push("Spice " + spiceLabel());
+        if (state.activity === "games") tags.push("Game afternoon");
+        if (state.activity === "movie") tags.push("Movie afternoon");
+        if (state.giftSwap) tags.push("Gift swap " + (state.giftSwap === "yes" ? "yes" : "no"));
+      }
       document.getElementById("done-tags").innerHTML = tags.map(t =>
         '<span class="tag">' + String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;") + '</span>'
       ).join("");
@@ -1039,6 +1151,7 @@
       renderChips();
       renderDrinks();
       renderDates();
+      renderComingSections();
       renderChoices();
       renderDone();
     }
@@ -1054,10 +1167,31 @@
       });
     }
 
+    // --- Seal click: pop + card unseal animation, then reveal page 2 ---
     document.getElementById("break-seal").addEventListener("click", () => {
-      document.getElementById("sealed").classList.add("hidden");
-      document.getElementById("page2").classList.remove("hidden");
-      window.scrollTo(0, 0);
+      const seal = document.getElementById("break-seal");
+      const card = document.getElementById("invite-card");
+      const sealed = document.getElementById("sealed");
+      const page2 = document.getElementById("page2");
+      const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (reduce) {
+        sealed.classList.add("hidden");
+        page2.classList.remove("hidden");
+        window.scrollTo(0, 0);
+        return;
+      }
+
+      seal.classList.add("pop");
+      card.classList.add("seal-open");
+
+      setTimeout(() => {
+        sealed.classList.add("hidden");
+        page2.classList.remove("hidden");
+        page2.classList.add("enter");
+        window.scrollTo(0, 0);
+        setTimeout(() => page2.classList.remove("enter"), 600);
+      }, 520);
     });
 
     document.querySelectorAll("[data-attend]").forEach(btn => {
@@ -1120,16 +1254,18 @@
       formData.append("_captcha", "false");
       formData.append("name", state.name);
       formData.append("attending", state.attending === "yes" ? "Yes" : state.attending === "no" ? "No" : "");
-      formData.append("dates", state.attending === "yes" ? (join(dateLabels()) || "—") : "—");
-      formData.append("holidays", state.holidays.trim() || "—");
-      formData.append("food", join(foodLabels()) || "—");
-      formData.append("lasagna_spiciness", spiceLabel() || "—");
-      formData.append("chips", join(chipLabels()) || "—");
-      formData.append("drinks", join(drinkLabels()) || "—");
-      formData.append("activity", state.activity === "games" ? "Game afternoon" : state.activity === "movie" ? "Movie afternoon" : "—");
-      formData.append("games", state.games.trim() || "—");
-      formData.append("allergies", state.allergies.trim() || "None");
-      formData.append("gift_swap", state.giftSwap === "yes" ? "Yes" : state.giftSwap === "no" ? "No" : "—");
+      if (state.attending === "yes") {
+        formData.append("dates", join(dateLabels()) || "—");
+        formData.append("holidays", state.holidays.trim() || "—");
+        formData.append("food", join(foodLabels()) || "—");
+        formData.append("lasagna_spiciness", spiceLabel() || "—");
+        formData.append("chips", join(chipLabels()) || "—");
+        formData.append("drinks", join(drinkLabels()) || "—");
+        formData.append("activity", state.activity === "games" ? "Game afternoon" : state.activity === "movie" ? "Movie afternoon" : "—");
+        formData.append("games", state.games.trim() || "—");
+        formData.append("allergies", state.allergies.trim() || "None");
+        formData.append("gift_swap", state.giftSwap === "yes" ? "Yes" : state.giftSwap === "no" ? "No" : "—");
+      }
       formData.append("full_note", noteText());
 
       try {
