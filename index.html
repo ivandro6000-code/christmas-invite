@@ -244,10 +244,48 @@
     main h2 { font-size: 1.35rem; margin-bottom: 0.35rem; }
     .muted { color: #b9c3cf; }
     main .muted, main .lead { color: #b9c3cf; }
+
+    /* --- Present box question sections --- */
     .block {
-      margin-top: 1.75rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid rgba(227, 216, 200, 0.15);
+      position: relative;
+      margin-top: 2.25rem;
+      padding: 1.25rem 1.1rem 1.15rem;
+      border: 1px solid rgba(227, 216, 200, 0.18);
+      border-radius: 1.25rem;
+      background: rgba(250, 246, 239, 0.07);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+    }
+    .block::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 10px;
+      background:
+        linear-gradient(90deg,
+          transparent 0 12%,
+          var(--cranberry) 12% 15%,
+          transparent 15% 85%,
+          var(--cranberry) 85% 88%,
+          transparent 88% 100%);
+      opacity: 0.9;
+    }
+    .block::after {
+      content: "🎀";
+      position: absolute;
+      top: -0.55rem;
+      right: 1rem;
+      font-size: 1.4rem;
+      filter: drop-shadow(0 2px 3px rgba(0,0,0,0.35));
+      pointer-events: none;
+    }
+    .block h2 {
+      font-size: 1.2rem;
+      margin-bottom: 0.45rem;
+      letter-spacing: 0.01em;
+    }
+    .block > .muted:first-of-type {
+      margin-top: 0.25rem;
     }
     input[type="text"], textarea {
       width: 100%;
@@ -465,6 +503,12 @@
       font-size: 0.95rem;
       line-height: 1.4;
     }
+    .participants {
+      margin-top: 0.6rem;
+      font-family: Georgia, serif;
+      font-size: 0.9rem;
+      color: var(--gold);
+    }
     #page2.enter {
       animation: page-in 450ms ease both;
     }
@@ -476,6 +520,7 @@
       .dish-grid { grid-template-columns: 1fr; }
       .emoji-grid, .emoji-grid.three { grid-template-columns: repeat(2, 1fr); }
       .emoji-grid.two { grid-template-columns: 1fr 1fr; }
+      .block { padding: 1.1rem 0.85rem 1rem; }
     }
     @media (prefers-reduced-motion: reduce) {
       .bulb, .seal, .seal.pop, .seal.pop::after, #page2.enter { animation: none !important; }
@@ -562,12 +607,13 @@
         No worries — you'll be missed. Just send your name and we'll know. 🎄
       </p>
 
-      <section class="block hidden" id="dates-block">
-        <h2>Which dates can you attend?</h2>
-        <p class="muted" style="margin:0.25rem 0 0;font-size:0.9rem">Pick at least 2 options.</p>
-        <p class="count" id="dates-count">0 selected</p>
-        <ul class="emoji-grid two" id="dates"></ul>
-        <p class="warn" id="dates-warn"></p>
+      <section class="block hidden" id="time-block">
+        <h2>What time works for you?</h2>
+        <p class="muted" style="margin:0.25rem 0 0;font-size:0.9rem">Pick one.</p>
+        <div class="choice-row">
+          <button type="button" class="choice" data-time="1-4">1 to 4</button>
+          <button type="button" class="choice" data-time="1-5">1 to 5</button>
+        </div>
       </section>
 
       <div id="coming-sections">
@@ -637,13 +683,14 @@
 
         <section class="block">
           <h2>Gift swap?</h2>
-          <p class="muted" style="margin:0.25rem 0 0;font-size:0.9rem">Optional. Budget 7–12€. Gifts go under the tree.</p>
+          <p class="muted" style="margin:0.25rem 0 0;font-size:0.9rem">Optional. Around 10€. Gifts go under the tree.</p>
+          <p class="participants">🎁 So far 4 people are participating — we hope you can join too!</p>
           <button type="button" class="info-link" id="gift-info-btn" aria-expanded="false" aria-controls="gift-info">
             Click here to understand what it is
           </button>
           <div id="gift-info" class="info-panel hidden" role="region" aria-label="What is the gift swap">
             <p><strong>How the gift swap works</strong></p>
-            <p>The budget is from <strong>7 to 12 euros</strong>. Pick something fun and simple.</p>
+            <p>The budget is <strong>around 10 euros</strong>. Pick something fun and simple.</p>
             <p>All gifts will go <strong>under the tree</strong>. Nathalie will inform you if you need to bring one.</p>
             <p>If you join, bring one wrapped gift. At the party, gifts are shared in a swap — you pick one (or steal one already opened).</p>
             <p>It's completely optional. You can still come to lunch even if you skip the swap.</p>
@@ -713,12 +760,9 @@
       { id: "spice-2", label: "2 · medium", emoji: "🌶️🌶️" },
       { id: "spice-3", label: "3 · hot", emoji: "🌶️🌶️🌶️" },
     ];
-    const DATES = [
-      { id: "dec-19", label: "19th Dec", emoji: "🎄" },
-      { id: "dec-20", label: "20th Dec", emoji: "🎄" },
-      { id: "dec-30", label: "30th Dec", emoji: "🎄" },
-      { id: "dec-31", label: "31st Dec", emoji: "🎉" },
-      { id: "jan-2", label: "2nd Jan", emoji: "🎆" },
+    const TIME_SLOTS = [
+      { id: "1-4", label: "1 to 4" },
+      { id: "1-5", label: "1 to 5" },
     ];
     const KEY = "nathalie-xmas-page-v2";
 
@@ -796,7 +840,7 @@
     const state = {
       name: "",
       attending: "",
-      dates: [],
+      timeSlot: "",
       holidays: "",
       dishes: [],
       food: [],
@@ -818,6 +862,7 @@
         const raw = storage.getItem(KEY);
         if (!raw) return;
         Object.assign(state, JSON.parse(raw));
+        if ("dates" in state) delete state.dates;
       } catch (_) {}
     }
     function save() {
@@ -833,8 +878,9 @@
       return { list: [...list, id], blocked: false };
     }
 
-    function dateLabels() {
-      return state.dates.map(id => DATES.find(d => d.id === id)?.label).filter(Boolean);
+    function timeLabel() {
+      const t = TIME_SLOTS.find(x => x.id === state.timeSlot);
+      return t ? t.label : "";
     }
     function foodLabels() {
       return state.food.map(id => FOOD.find(f => f.id === id)?.label).filter(Boolean);
@@ -877,7 +923,7 @@
       ];
       if (coming) {
         lines.push(
-          "Dates: " + (join(dateLabels()) || "—"),
+          "Time: " + (timeLabel() || "—"),
           "Holidays: " + (state.holidays.trim() || "—"),
           "Food: " + (join(foodLabels()) || "—"),
           "Lasagna spiciness: " + (spiceLabel() || "—"),
@@ -1068,31 +1114,12 @@
       });
     }
 
-    function renderDates() {
-      const block = document.getElementById("dates-block");
+    function renderTime() {
+      const block = document.getElementById("time-block");
       const show = state.attending === "yes";
       block.classList.toggle("hidden", !show);
-      if (!show) return;
-      const root = document.getElementById("dates");
-      root.innerHTML = DATES.map(d => {
-        const on = state.dates.includes(d.id);
-        return '<li><button type="button" class="emoji-btn ' + (on ? "on" : "") + '" data-date="' + d.id + '" aria-pressed="' + on + '">' +
-          '<span class="e" aria-hidden="true">' + d.emoji + '</span>' +
-          '<span class="t">' + d.label + '</span></button></li>';
-      }).join("");
-      document.getElementById("dates-count").textContent =
-        state.dates.length + " selected" + (state.dates.length < 2 ? " — pick at least 2" : "");
-      document.getElementById("dates-warn").textContent =
-        state.dates.length && state.dates.length < 2 ? "Pick at least 2 dates." : "";
-      root.querySelectorAll("[data-date]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const id = btn.getAttribute("data-date");
-          const r = toggleIn(state.dates, id);
-          state.dates = r.list;
-          state.saved = false;
-          save();
-          renderAll();
-        });
+      document.querySelectorAll("[data-time]").forEach(btn => {
+        btn.classList.toggle("on", state.timeSlot === btn.getAttribute("data-time"));
       });
     }
 
@@ -1102,8 +1129,7 @@
       const hide = state.attending === "no";
       comingSections.classList.toggle("hidden", hide);
       notComingNote.classList.toggle("hidden", !hide);
-      const datesBlock = document.getElementById("dates-block");
-      if (hide) datesBlock.classList.add("hidden");
+      if (hide) document.getElementById("time-block").classList.add("hidden");
     }
 
     function renderChoices() {
@@ -1133,7 +1159,8 @@
           : "Saved";
       let tags = [];
       if (coming) {
-        tags = dateLabels().concat(foodLabels()).concat(chipLabels()).concat(drinkLabels());
+        if (timeLabel()) tags.push("Time: " + timeLabel());
+        tags = tags.concat(foodLabels()).concat(chipLabels()).concat(drinkLabels());
         if (spiceLabel()) tags.push("Spice " + spiceLabel());
         if (state.activity === "games") tags.push("Game afternoon");
         if (state.activity === "movie") tags.push("Movie afternoon");
@@ -1150,7 +1177,7 @@
       renderKinds();
       renderChips();
       renderDrinks();
-      renderDates();
+      renderTime();
       renderComingSections();
       renderChoices();
       renderDone();
@@ -1197,10 +1224,20 @@
     document.querySelectorAll("[data-attend]").forEach(btn => {
       btn.addEventListener("click", () => {
         state.attending = btn.getAttribute("data-attend");
-        if (state.attending !== "yes") state.dates = [];
+        if (state.attending !== "yes") state.timeSlot = "";
         state.saved = false;
         save();
         renderAll();
+      });
+    });
+    document.querySelectorAll("[data-time]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-time");
+        state.timeSlot = state.timeSlot === id ? "" : id;
+        state.saved = false;
+        save();
+        renderTime();
+        renderDone();
       });
     });
     document.querySelectorAll("[data-activity]").forEach(btn => {
@@ -1234,11 +1271,6 @@
         warn.textContent = "Please say if you are coming.";
         return;
       }
-      if (state.attending === "yes" && state.dates.length < 2) {
-        warn.textContent = "Please pick at least 2 dates you can attend.";
-        document.getElementById("dates-block").scrollIntoView({ behavior: "smooth", block: "start" });
-        return;
-      }
       if (!SUBMIT_EMAIL || SUBMIT_EMAIL.indexOf("REPLACE_WITH") !== -1 || SUBMIT_EMAIL.indexOf("@") === -1) {
         warn.textContent = "This file still needs Nathalie's email set in the code (SUBMIT_EMAIL).";
         return;
@@ -1255,7 +1287,7 @@
       formData.append("name", state.name);
       formData.append("attending", state.attending === "yes" ? "Yes" : state.attending === "no" ? "No" : "");
       if (state.attending === "yes") {
-        formData.append("dates", join(dateLabels()) || "—");
+        formData.append("time", timeLabel() || "—");
         formData.append("holidays", state.holidays.trim() || "—");
         formData.append("food", join(foodLabels()) || "—");
         formData.append("lasagna_spiciness", spiceLabel() || "—");
