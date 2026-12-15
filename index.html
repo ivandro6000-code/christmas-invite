@@ -199,6 +199,12 @@
       50% { transform: scale(1.045); }
     }
     .hint { font-size: 0.75rem; color: var(--muted); margin: 0.4rem 0 0; }
+    .sound-hint {
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin: 0.2rem 0 0;
+      letter-spacing: 0.04em;
+    }
     .countdown {
       font-size: 0.72rem;
       color: var(--cranberry);
@@ -559,6 +565,7 @@
 
           <button type="button" class="seal" id="break-seal" aria-label="Open the invitation">N</button>
           <p class="hint">Break the seal</p>
+          <p class="sound-hint">🔊 Sound on for a little jingle</p>
           <p class="countdown" id="countdown"></p>
         </div>
       </article>
@@ -769,6 +776,39 @@
     // --- SET THIS to the email where answers should arrive ---
     const SUBMIT_EMAIL = "nathalie.brisson.tdsb@gmail.com";
     // Free backend: https://formsubmit.co  (first submit sends a confirm link to that inbox)
+
+    // --- Soft 3-note jingle using Web Audio API (no audio file) ---
+    function playJingle() {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        const ctx = new AC();
+        const now = ctx.currentTime;
+        // E5 → G5 → C6, gentle sine waves, short decay
+        const notes = [
+          { freq: 659.25, t: 0.00, dur: 0.18 },
+          { freq: 783.99, t: 0.16, dur: 0.18 },
+          { freq: 1046.50, t: 0.32, dur: 0.45 },
+        ];
+        notes.forEach(n => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = n.freq;
+          gain.gain.setValueAtTime(0.0001, now + n.t);
+          gain.gain.exponentialRampToValueAtTime(0.16, now + n.t + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + n.t + n.dur);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + n.t);
+          osc.stop(now + n.t + n.dur + 0.05);
+        });
+        // Close the context after the last note to free resources
+        setTimeout(() => { try { ctx.close(); } catch (_) {} }, 1200);
+      } catch (_) {
+        // Audio blocked or unavailable — fail silently
+      }
+    }
 
     // --- Party date for the countdown (Dec 19, 13:00 of the current year; rolls to next year if passed) ---
     function partyDate() {
@@ -1194,13 +1234,16 @@
       });
     }
 
-    // --- Seal click: pop + card unseal animation, then reveal page 2 ---
+    // --- Seal click: jingle + pop + card unseal animation, then reveal page 2 ---
     document.getElementById("break-seal").addEventListener("click", () => {
       const seal = document.getElementById("break-seal");
       const card = document.getElementById("invite-card");
       const sealed = document.getElementById("sealed");
       const page2 = document.getElementById("page2");
       const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      // Play the jingle (allowed because it's inside a click handler)
+      playJingle();
 
       if (reduce) {
         sealed.classList.add("hidden");
